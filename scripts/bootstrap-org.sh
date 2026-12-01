@@ -31,6 +31,6 @@ else
   git push -u origin main
 fi
 
-rsvg-convert -w 512 assets/logo.svg -o logo.png
+cp assets/mark-light.png logo.png
 echo "done. Upload logo.png as the org avatar: https://github.com/organizations/$ORG/settings/profile"
 echo "Also set 'Require two-factor authentication' in Settings > Authentication security (no API)."
