@@ -32,6 +32,8 @@ kanywst / 0-draft に散っている認可・アイデンティティ系の実�
 
 ## ステップ 1: org 作成とプロファイル反映
 
+org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 の大半をやる (2FA 必須化と avatar のアップロードだけ手作業)。
+
 1. `28io` org を作る (Free)。owner は kt だけ。
 2. org 設定: メンバーに 2FA 必須、base permission は `Read`、repo 作成はメンバー不可、Actions は「GitHub と verified creator の action のみ」+ SHA pin 必須。
 3. `28io/.github` を public で作り、この workspace の `profile/README.md` と `assets/` を置く。`CLAUDE.md` も置く (各 repo からはコピーで使う。Claude Code の `@import` は repo 外を読めないため)。
