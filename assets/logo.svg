@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="t">
+  <title id="t">28io</title>
+  <rect width="256" height="256" fill="#121214"/>
+
+  <!-- registration marks -->
+  <g fill="none" stroke="#3A3A41" stroke-width="2" stroke-linecap="square">
+    <path d="M16 32V16H32"/>
+    <path d="M224 16H240V32"/>
+    <path d="M240 224V240H224"/>
+    <path d="M32 240H16V224"/>
+  </g>
+
+  <!-- boundary between 28 and io -->
+  <path d="M150 44V212" stroke="#FF5B14" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- 28 -->
+  <g fill="none" stroke="#ECE7DF" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M35 95H69V128H35V161H69"/>
+    <path d="M99 95H133V161H99Z"/>
+    <path d="M99 128H133"/>
+  </g>
+
+  <!-- signal: 8 -> boundary -> i -->
+  <path d="M140 128H158" stroke="#ECE7DF" stroke-width="4"/>
+  <rect x="146" y="124" width="8" height="8" fill="#121214" stroke="#FF5B14" stroke-width="2"/>
+
+  <!-- io -->
+  <rect x="158" y="88" width="14" height="14" fill="#FF5B14"/>
+  <rect x="158" y="112" width="14" height="56" fill="#FF5B14"/>
+  <path d="M191 119H221V161H191Z" fill="none" stroke="#FF5B14" stroke-width="14" stroke-linejoin="miter"/>
+
+  <!-- bus -->
+  <path d="M28 196H228" stroke="#3A3A41" stroke-width="2"/>
+  <g stroke="#3A3A41" stroke-width="2">
+    <path d="M28 196V204M78 196V204M128 196V204M178 196V204M228 196V204"/>
+  </g>
+  <path d="M150 196V204" stroke="#FF5B14" stroke-width="2"/>
+</svg>

@@ -1,0 +1,98 @@
+# 28io 移行計画
+
+kanywst / 0-draft に散っている認可・アイデンティティ系の実装を `github.com/28io` に集める。数字と状態は 2026-12-01 に `gh` で確認した値。
+
+## 現状
+
+| repo | 言語 | 最新 release | 状態 | 公開している成果物 |
+| --- | --- | --- | --- | --- |
+| `kanywst/mandatum` | Go | v0.2.0 | 2026-10-12 に archive。open PR 1 | Go module `github.com/kanywst/mandatum` (pkg.go.dev) |
+| `kanywst/visado` | Rust | v0.4.0 | pre-alpha、活発 | crates.io `visado-*` 9 crate、Pages `kanywst.github.io/visado` |
+| `kanywst/omega` | Go | v0.15.2 | 活発。open PR 3。0-draft から kanywst へ移った履歴あり (旧名は redirect) | Go module `github.com/kanywst/omega`、ghcr image、Helm chart、Pages `kanywst.github.io/omega` |
+| `kanywst/zopa` | Zig | v0.8.0 | alpha。open PR 2 | release の `zopa-vX.wasm` (cosign keyless + SLSA)、ghcr OCI |
+
+`28io` は org 名・user 名ともに未使用 (`gh api orgs/28io` / `users/28io` が 404)。
+
+## 判断が要る点
+
+- **mandatum は archive 済み**。README に「no longer developed」と書いてあり、委任チェーンの検証は visado の `visado-chain` / `chain-aat` / `chain-asor` / `chain-act` が持っている。この計画では mandatum を「仕様の原本」として archive のまま移し、主役は visado に置く。開発を再開するなら、visado の chain crate との役割分担を先に決める (kt の判断)。
+- **DCO が揃っていない**。visado / zopa / mandatum は必須、omega は「不要」と CONTRIBUTING に明記。org のルール (`CLAUDE.md`) は DCO 必須に揃えるので、omega の CONTRIBUTING と CI を移管時に変える。
+
+## 住み分け
+
+28io に置くのは、出荷していて、仕様に紐づき、release に署名があるものだけ。
+
+| 置き場 | 置くもの | 例 |
+| --- | --- | --- |
+| `28io` | 認可・アイデンティティ・境界の実装と仕様 | visado, omega, zopa, mandatum |
+| `0-draft` | 解説サイト、調査、私用の repo | athenz-man, identity-deep-dive, vpn-is-the-door, wtfe2 |
+| `kanywst` | プロフィール、ネタ、個人ユーティリティ、キュレーション | profile README (将棋)、awesome-authorization、dotfiles、bellman |
+
+28io に入れる条件: Apache-2.0、`SECURITY.md`、CI 緑、署名付き release が 1 本以上、Scorecard 有効。満たさない repo は入れない。
+
+## ステップ 1: org 作成とプロファイル反映
+
+1. `28io` org を作る (Free)。owner は kt だけ。
+2. org 設定: メンバーに 2FA 必須、base permission は `Read`、repo 作成はメンバー不可、Actions は「GitHub と verified creator の action のみ」+ SHA pin 必須。
+3. `28io/.github` を public で作り、この workspace の `profile/README.md` と `assets/` を置く。`CLAUDE.md` も置く (各 repo からはコピーで使う。Claude Code の `@import` は repo 外を読めないため)。
+4. org avatar に `assets/logo.svg` を PNG 化して設定 (`rsvg-convert -w 512 assets/logo.svg -o logo.png`)。
+5. 反映後、`github.com/28io` でバナーが表示されることを確認。プロフィールはバナーを `raw.githubusercontent.com/28io/.github/main/assets/banner.svg` で参照しているので、push 前は表示されない。
+6. org secret に `claude-review.yml` が使う secret を登録し、対象 repo を選択。
+
+## ステップ 2: visado → mandatum の順に移管
+
+transfer そのものは redirect が効くので壊れにくい。壊れるのは、URL を名前で焼き込んでいる外部の仕組み。repo ごとに下の共通チェックを回す。
+
+### 共通チェック (各 repo)
+
+1. 移管前に open PR を merge か close しておく (fork 元が変わると作者が困る)。
+2. Settings → Transfer → `28io`。旧 `kanywst/<name>` に同名 repo を作らない (redirect が消える)。
+3. ruleset / branch protection、Actions の secrets・variables・environments が残っているかを確認し、欠けていれば入れ直す。
+4. README・docs・workflow 内の `kanywst/<name>` を `28io/<name>` に置換 (badge、clone URL、release URL、Scorecard、pkg.go.dev)。
+5. cosign keyless の証明書 identity は workflow の repo パスを含む。新しい release は `https://github.com/28io/<name>/.github/workflows/...` で署名されるので、README の `cosign verify-blob --certificate-identity-regexp` 例を更新し、旧 release 用の identity も併記する。SLSA provenance の検証例も同じ。
+6. ghcr の package は repo と一緒に移らない。新しい image は `ghcr.io/28io/<name>` に出る。旧 `ghcr.io/kanywst/<name>` は残し、README に移転を書く。
+7. GitHub Pages の project site は redirect されない。`kanywst.github.io/<name>` → `28io.github.io/<name>` で URL が変わるので、homepage 欄と外部リンクを直す。
+8. OpenSSF Best Practices / Scorecard の登録 URL を更新。
+9. kanywst 側の参照を直す: `kanywst/bellman` の `registry.yaml`、`kanywst.github.io` の `profile.json`、dotclaude の memory。
+
+### visado (先頭)
+
+- 共通チェックの後、`Cargo.toml` の `repository` を `https://github.com/28io/visado` にして v0.4.1 を切る。crates.io の表示は次の publish で変わる。
+- crates.io の owner に org team を足す: `cargo owner --add github:28io:maintainers <crate>` を 9 crate 分。
+- Pages の再デプロイ (`pages.yml`) と homepage 欄の更新。
+- OpenSSF Best Practices (project 16930) の repo URL を更新。
+
+### mandatum (2 番目、archive のまま)
+
+1. 残っている open PR を close。
+2. unarchive → transfer → README の archive 注記に「visado に引き継いだ」を一行足す → 再 archive。
+3. Go module path は `github.com/kanywst/mandatum` のまま触らない。開発を再開しない限り新しい tag を打たないので、module path を変える理由がない。既存の `go get` は proxy に残る v0.2.0 で動く。
+
+## ステップ 3: omega / zopa の移管、統合デモ、発信
+
+### omega
+
+- Go module path を `github.com/28io/omega` に変え、全 import を書き換えて v0.16.0 を切る (path 変更は別 module 扱い。旧 path の v0.15.2 以前は proxy に残る)。
+- Helm chart の `image.repository` 既定値を `ghcr.io/28io/omega` に変える。
+- CONTRIBUTING を DCO 必須に変え、DCO の check を CI に足す。
+- Pages の URL 変更 (`28io.github.io/omega`)。
+
+### zopa
+
+- README の release URL と `cosign verify-blob` 例を更新。
+- `oci.yml` は `${GITHUB_REPOSITORY,,}` から image 名を作るので、移管後の初回 push で自動的に `ghcr.io/28io/zopa` になる。Envoy 設定例の image 参照は手で直す。
+
+### 統合デモ
+
+1 本の `28io/demo` (または visado の `deploy/` に同居) で次を通しで動かす: omega が SVID を出す → agent A が Envoy 経由で agent B を呼ぶ → visado が SVID と委任チェーンを検証し omega の AuthZEN PDP に問う → 許可なら Transaction Token を付けて通す → Envoy の proxy-wasm で zopa が細粒度のルールを判定する。`docker compose up` 一発で起動し、拒否されるケースを 1 つ入れる。
+
+### 発信
+
+- 各 repo の README 冒頭を揃える (ロゴ、1 行説明、status)。
+- 統合デモの手順と構成図を `28io/.github` か demo repo の README に置く。
+- dev.to に移管とデモの記事を 1 本。外部への投稿は kt の go を取ってから。
+
+## 移管しないもの
+
+- `kanywst` の profile README、awesome-authorization、dotfiles、dotclaude、bellman。
+- `0-draft` の解説サイト群。28io の repo から参照するのは構わない。
