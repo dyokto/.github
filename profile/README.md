@@ -5,26 +5,18 @@
 
 **Says who?**
 
-Dyokto builds authentication and authorization software: the checkpoint that asks who you are and who said you could, before anything gets through. Each project ships as one binary or one module, follows the spec it implements, and does not allocate where it does not have to.
+Dyokto makes authentication and authorization software: the part of a system that checks who you are and what you are allowed to do. One maintainer, three projects, none of them 1.0 yet.
 
-## Projects
+**[dyokto.github.io](https://dyokto.github.io)**
 
-| Project | What it does | Language |
-| --- | --- | --- |
-| [visado](https://github.com/dyokto/visado) | `ext_authz` service. Verifies the caller's workload credential and delegation chain, asks an AuthZEN PDP, passes the result downstream as an OAuth Transaction Token. | Rust |
-| [omega](https://github.com/kanywst/omega) | SPIFFE-compatible workload identity and an AuthZEN 1.0 PDP in one binary. Cedar policies, federation, tamper-evident audit log, Kubernetes operator. Moving here. | Go |
-| [zopa](https://github.com/kanywst/zopa) | Rego-shaped authorization engine for proxy-wasm. ~75 KB, arena-allocated, no dependencies. Moving here. | Zig |
-
-## What the officer says
+| Project | What it does | Language | Status |
+| --- | --- | --- | --- |
+| [visado](https://github.com/dyokto/visado) | Checks every request behind Envoy: workload credential, delegation chain, policy decision. Passes the answer on as an OAuth transaction token. | Rust | v0.4, pre-alpha |
+| [omega](https://github.com/dyokto/omega) | Workload identity and authorization decisions in one binary: SPIFFE, an AuthZEN PDP, a tamper-evident audit log. | Go | v0.15, pre-1.0 |
+| [zopa](https://github.com/dyokto/zopa) | A ~75 KB policy engine that runs inside the proxy as WebAssembly. | Zig | v0.8, alpha |
 
 | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/says-who.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/who-are-you.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/denied.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/allowed.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/expired.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/forged.png" width="72" alt=""> |
 | --- | --- | --- | --- | --- | --- |
 | says who? | 401 | 403 | fine. | expired | forged |
 
-## Rules
-
-- Apache-2.0. Signed releases with provenance.
-- A spec or RFC is cited for every wire format. Where we depart from it, the README says so.
-- Numbers in a README come from a benchmark in the repo.
-
-Security reports go to each repository's `SECURITY.md`, not to issues.
+Security problems go to the repository's Security tab, privately, not to an issue.

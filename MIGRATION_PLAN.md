@@ -64,6 +64,10 @@ org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 �
 5. 反映後、`github.com/dyokto` でバナーが表示されることを確認。プロフィールはバナーを `raw.githubusercontent.com/dyokto/.github/main/assets/banner.svg` で参照しているので、push 前は表示されない。
 6. org secret に `claude-review.yml` が使う secret を登録し、対象 repo を選択。
 
+## 進捗 (2026-12-02)
+
+visado・omega・zopa の 3 本とも dyokto に移管済み。visado は URL の書き換えまで merge 済み (dyokto/visado#57)、omega と zopa は書き換え PR が出ている (dyokto/omega#260、dyokto/zopa#93)。bellman の registry は kanywst/bellman#508、プロフィールサイトは kanywst/kanywst.github.io#79 と #81。ホームページは https://dyokto.github.io/ (dyokto/dyokto.github.io)。
+
 ## ステップ 2: visado → omega の順に移管
 
 状態 (2026-12-02): visado は移管済み (secrets・environment・ruleset・Pages は引き継がれた)。URL の書き換えは dyokto/visado#57、kanywst 側の参照は kanywst.github.io#79 と bellman#508。omega は org 名の再検討が終わるまで止める (名前を変えるなら、移管済みの repo が少ないうちに変えるほうが安い)。
