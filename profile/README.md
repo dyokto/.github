@@ -1,12 +1,8 @@
-<picture>
-  <img alt="28io — system boundary and authorization control" src="https://raw.githubusercontent.com/28io/.github/main/assets/banner.svg" width="100%">
-</picture>
-
-# 28io
+# Dyokto
 
 Code that sits at the boundary.
 
-28io builds the software that decides what crosses a boundary: who a workload is, who an agent acts for, and whether this request gets through. Each project ships as one binary or one module, follows the spec it implements, and does not allocate where it does not have to.
+Dyokto builds the software that decides what crosses a boundary: who a workload is, who an agent acts for, and whether this request gets through. Each project ships as one binary or one module, follows the spec it implements, and does not allocate where it does not have to.
 
 ## Focus
 
@@ -18,9 +14,9 @@ Code that sits at the boundary.
 
 | Project | What it does | Language |
 | --- | --- | --- |
-| [visado](https://github.com/28io/visado) | `ext_authz` service for agent traffic. Verifies the workload credential and the delegation chain, asks an AuthZEN PDP, passes the result downstream as an OAuth Transaction Token. | Rust |
-| [omega](https://github.com/28io/omega) | SPIFFE-compatible workload identity and an AuthZEN 1.0 PDP in one binary. Cedar policies, federation, tamper-evident audit log, Kubernetes operator. | Go |
-| [zopa](https://github.com/28io/zopa) | Rego-shaped authorization engine for proxy-wasm. ~75 KB, arena-allocated, no dependencies. | Zig |
+| [visado](https://github.com/dyokto/visado) | `ext_authz` service for agent traffic. Verifies the workload credential and the delegation chain, asks an AuthZEN PDP, passes the result downstream as an OAuth Transaction Token. | Rust |
+| [omega](https://github.com/dyokto/omega) | SPIFFE-compatible workload identity and an AuthZEN 1.0 PDP in one binary. Cedar policies, federation, tamper-evident audit log, Kubernetes operator. | Go |
+| [zopa](https://github.com/dyokto/zopa) | Rego-shaped authorization engine for proxy-wasm. ~75 KB, arena-allocated, no dependencies. | Zig |
 
 ## Rules
 

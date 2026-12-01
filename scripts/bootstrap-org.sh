@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Run once after creating the 28io org in the browser.
-# Applies org settings, creates 28io/.github, pushes this repo, renders the avatar PNG.
+# Run once after creating the Dyokto org in the browser.
+# Applies org settings, creates dyokto/.github, pushes this repo, renders the avatar PNG.
 set -euo pipefail
 
-ORG=28io
+ORG=dyokto
 cd "$(dirname "$0")/.."
 
 gh api "orgs/$ORG" --jq .login >/dev/null
@@ -24,7 +24,7 @@ gh api -X PUT "orgs/$ORG/actions/permissions" \
 
 if ! gh repo view "$ORG/.github" >/dev/null 2>&1; then
   gh repo create "$ORG/.github" --public \
-    --description "Organization profile and shared rules for 28io" \
+    --description "Organization profile and shared rules for Dyokto" \
     --source . --remote origin --push
 else
   git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$ORG/.github.git"

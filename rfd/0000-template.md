@@ -2,7 +2,7 @@
 
 - State: draft
 - Author: @handle
-- Repository: 28io/name
+- Repository: dyokto/name
 - Discussion: link to the pull request
 
 ## Problem

@@ -1,6 +1,8 @@
-# 28io 移行計画
+# Dyokto 移行計画
 
-kanywst / 0-draft に散っている認可・アイデンティティ系の実装を `github.com/28io` に集める。数字と状態は 2026-12-01 に `gh` で確認した値。
+org は 2026-12-01 に `Dyokto` で作り、2026-12-02 に `dyokto` (ギリシャ語 dyo + okto = 28) にリネームした。GitHub の redirect は旧名でも効く。以下、旧名で書いた箇所は Dyokto に読み替える。
+
+kanywst / 0-draft に散っている認可・アイデンティティ系の実装を `github.com/dyokto` に集める。数字と状態は 2026-12-01 に `gh` で確認した値。
 
 ## 現状
 
@@ -11,11 +13,11 @@ kanywst / 0-draft に散っている認可・アイデンティティ系の実�
 | `kanywst/omega` | Go | v0.15.2 | 活発。open PR 3。0-draft から kanywst へ移った履歴あり (旧名は redirect) | Go module `github.com/kanywst/omega`、ghcr image、Helm chart、Pages `kanywst.github.io/omega` |
 | `kanywst/zopa` | Zig | v0.8.0 | alpha。open PR 2 | release の `zopa-vX.wasm` (cosign keyless + SLSA)、ghcr OCI |
 
-`28io` は org 名・user 名ともに未使用 (`gh api orgs/28io` / `users/28io` が 404)。
+`Dyokto` は org 名・user 名ともに未使用 (`gh api orgs/dyokto` / `users/Dyokto` が 404)。
 
 ## mandatum: 再開しない、移さない (2026-12-01 決定)
 
-mandatum は `kanywst/mandatum` に archive のまま残す。28io には入れない。
+mandatum は `kanywst/mandatum` に archive のまま残す。Dyokto には入れない。
 
 理由:
 
@@ -23,7 +25,7 @@ mandatum は `kanywst/mandatum` に archive のまま残す。28io には入れ�
 2. **前提が標準化の場で否定された。** AuthZEN WG は 2026-10-08 に openid/authzen#612 を「COAZ-MCP は trust-anchored な `context.agent` を定義しない。行動中の agent は検証済み OAuth token が運ぶ」で閉じた。#655 (delegation chain の property 名) でも chair が「access token に入っているはずで冗長では」と返していて、同じ方向。mandatum は `context` に独自キーで chain を載せる設計で、ここが真逆。
 3. **標準側の受け皿はもうある。** visado が AAT、asor、RFC 8693 `act` の 3 形式の委任チェーンを検証し、Transaction Token で下流に渡している。WG が向かった「token が運ぶ」路線そのもの。mandatum 独自の形式を visado に足す理由はない。
 
-移さない理由: 開発しないものを動かしても得るものがない。動かすと pkg.go.dev の module path、authzen#655 の kt のコメントにあるリンク、CHANGELOG の commit リンクがすべて redirect 頼みになる。28io の入会条件 (署名付き release が出続ける、CI 緑) にも合わない。
+移さない理由: 開発しないものを動かしても得るものがない。動かすと pkg.go.dev の module path、authzen#655 の kt のコメントにあるリンク、CHANGELOG の commit リンクがすべて redirect 頼みになる。Dyokto の入会条件 (署名付き release が出続ける、CI 緑) にも合わない。
 
 残すもの: mandatum の仕様 (`docs/spec/delegation-assertion.md`) と threat model は、visado の設計資料として参照してよい。open のまま残っている dependabot PR #44 は archive 中で merge できないので放置で構わない。
 
@@ -39,88 +41,88 @@ mandatum は `kanywst/mandatum` に archive のまま残す。28io には入れ�
 
 ## 住み分け
 
-28io に置くのは、出荷していて、仕様に紐づき、release に署名があるものだけ。
+Dyokto に置くのは、出荷していて、仕様に紐づき、release に署名があるものだけ。
 
 | 置き場 | 置くもの | 例 |
 | --- | --- | --- |
-| `28io` | 認可・アイデンティティ・境界の実装と仕様 | visado, omega, zopa |
+| `Dyokto` | 認可・アイデンティティ・境界の実装と仕様 | visado, omega, zopa |
 | `0-draft` | 解説サイト、調査、私用の repo | athenz-man, identity-deep-dive, vpn-is-the-door, wtfe2 |
 | `kanywst` | プロフィール、ネタ、個人ユーティリティ、キュレーション、archive 済みのもの | profile README (将棋)、awesome-authorization、dotfiles、bellman、mandatum |
 
-28io に入れる条件: Apache-2.0、`SECURITY.md`、CI 緑、署名付き release が 1 本以上、Scorecard 有効。満たさない repo は入れない。
+Dyokto に入れる条件: Apache-2.0、`SECURITY.md`、CI 緑、署名付き release が 1 本以上、Scorecard 有効。満たさない repo は入れない。
 
 ## ステップ 1: org 作成とプロファイル反映
 
-状態 (2026-12-01): 1・3・5 と 2 の 2FA 以外は済み。`scripts/bootstrap-org.sh` で org 設定と `28io/.github` の push まで反映した。残りは 2FA 必須化、avatar、6。
+状態 (2026-12-01): 1・3・5 と 2 の 2FA 以外は済み。`scripts/bootstrap-org.sh` で org 設定と `dyokto/.github` の push まで反映した。残りは 2FA 必須化、avatar、6。
 
 org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 の大半をやる (2FA 必須化と avatar のアップロードだけ手作業)。
 
-1. `28io` org を作る (Free)。owner は kt だけ。
+1. `Dyokto` org を作る (Free)。owner は kt だけ。
 2. org 設定: メンバーに 2FA 必須、base permission は `Read`、repo 作成はメンバー不可、Actions は「GitHub と verified creator の action のみ」+ SHA pin 必須。
-3. `28io/.github` を public で作り、この workspace の `profile/README.md` と `assets/` を置く。`CLAUDE.md` も置く (各 repo からはコピーで使う。Claude Code の `@import` は repo 外を読めないため)。
+3. `dyokto/.github` を public で作り、この workspace の `profile/README.md` と `assets/` を置く。`CLAUDE.md` も置く (各 repo からはコピーで使う。Claude Code の `@import` は repo 外を読めないため)。
 4. org avatar に `assets/logo.svg` を PNG 化して設定 (`rsvg-convert -w 512 assets/logo.svg -o logo.png`)。
-5. 反映後、`github.com/28io` でバナーが表示されることを確認。プロフィールはバナーを `raw.githubusercontent.com/28io/.github/main/assets/banner.svg` で参照しているので、push 前は表示されない。
+5. 反映後、`github.com/dyokto` でバナーが表示されることを確認。プロフィールはバナーを `raw.githubusercontent.com/dyokto/.github/main/assets/banner.svg` で参照しているので、push 前は表示されない。
 6. org secret に `claude-review.yml` が使う secret を登録し、対象 repo を選択。
 
 ## ステップ 2: visado → omega の順に移管
 
-状態 (2026-12-02): visado は移管済み (secrets・environment・ruleset・Pages は引き継がれた)。URL の書き換えは 28io/visado#57、kanywst 側の参照は kanywst.github.io#79 と bellman#508。omega は org 名の再検討が終わるまで止める (名前を変えるなら、移管済みの repo が少ないうちに変えるほうが安い)。
+状態 (2026-12-02): visado は移管済み (secrets・environment・ruleset・Pages は引き継がれた)。URL の書き換えは dyokto/visado#57、kanywst 側の参照は kanywst.github.io#79 と bellman#508。omega は org 名の再検討が終わるまで止める (名前を変えるなら、移管済みの repo が少ないうちに変えるほうが安い)。
 
-残る visado 固有の作業: release.yml は release を publish してから asset を upload するので、immutable releases を有効にする前に「draft で作成 → upload → publish」に変える。crates.io の owner に `github:28io:maintainers` を足す (team は作成済み。crates.io の token が要るので kt が実行)。OpenSSF Best Practices (project 16930) の repo URL 更新 (Web のみ)。
+残る visado 固有の作業: release.yml は release を publish してから asset を upload するので、immutable releases を有効にする前に「draft で作成 → upload → publish」に変える。crates.io の owner に `github:dyokto:maintainers` を足す (team は作成済み。crates.io の token が要るので kt が実行)。OpenSSF Best Practices (project 16930) の repo URL 更新 (Web のみ)。
 
-mandatum を外したので、ステップ 2 は visado と、visado が問い合わせる PDP である omega の組にする。2 つ揃えば統合デモの骨格が 28io の中だけで組める。
+mandatum を外したので、ステップ 2 は visado と、visado が問い合わせる PDP である omega の組にする。2 つ揃えば統合デモの骨格が Dyokto の中だけで組める。
 
 transfer そのものは redirect が効くので壊れにくい。壊れるのは、URL を名前で焼き込んでいる外部の仕組み。repo ごとに下の共通チェックを回す。
 
 ### 共通チェック (各 repo)
 
 1. 移管前に open PR を merge か close しておく (fork 元が変わると作者が困る)。
-2. Settings → Transfer → `28io`。旧 `kanywst/<name>` に同名 repo を作らない (redirect が消える)。
+2. Settings → Transfer → `Dyokto`。旧 `kanywst/<name>` に同名 repo を作らない (redirect が消える)。
 3. ruleset / branch protection、Actions の secrets・variables・environments が残っているかを確認し、欠けていれば入れ直す。
-4. README・docs・workflow 内の `kanywst/<name>` を `28io/<name>` に置換 (badge、clone URL、release URL、Scorecard、pkg.go.dev)。
-5. cosign keyless の証明書 identity は workflow の repo パスを含む。新しい release は `https://github.com/28io/<name>/.github/workflows/...` で署名されるので、README の `cosign verify-blob --certificate-identity-regexp` 例を更新し、旧 release 用の identity も併記する。SLSA provenance の検証例も同じ。
-6. ghcr の package は repo と一緒に移らない。新しい image は `ghcr.io/28io/<name>` に出る。旧 `ghcr.io/kanywst/<name>` は残し、README に移転を書く。
-7. GitHub Pages の project site は redirect されない。`kanywst.github.io/<name>` → `28io.github.io/<name>` で URL が変わるので、homepage 欄と外部リンクを直す。
+4. README・docs・workflow 内の `kanywst/<name>` を `dyokto/<name>` に置換 (badge、clone URL、release URL、Scorecard、pkg.go.dev)。
+5. cosign keyless の証明書 identity は workflow の repo パスを含む。新しい release は `https://github.com/dyokto/<name>/.github/workflows/...` で署名されるので、README の `cosign verify-blob --certificate-identity-regexp` 例を更新し、旧 release 用の identity も併記する。SLSA provenance の検証例も同じ。
+6. ghcr の package は repo と一緒に移らない。新しい image は `ghcr.io/dyokto/<name>` に出る。旧 `ghcr.io/kanywst/<name>` は残し、README に移転を書く。
+7. GitHub Pages の project site は redirect されない。`kanywst.github.io/<name>` → `dyokto.github.io/<name>` で URL が変わるので、homepage 欄と外部リンクを直す。
 8. OpenSSF Best Practices / Scorecard の登録 URL を更新。
 9. kanywst 側の参照を直す: `kanywst/bellman` の `registry.yaml`、`kanywst.github.io` の `profile.json`、dotclaude の memory。
 
 ### visado (先頭)
 
-- 共通チェックの後、`Cargo.toml` の `repository` を `https://github.com/28io/visado` にして v0.4.1 を切る。crates.io の表示は次の publish で変わる。
-- crates.io の owner に org team を足す: `cargo owner --add github:28io:maintainers <crate>` を 9 crate 分。
+- 共通チェックの後、`Cargo.toml` の `repository` を `https://github.com/dyokto/visado` にして v0.4.1 を切る。crates.io の表示は次の publish で変わる。
+- crates.io の owner に org team を足す: `cargo owner --add github:dyokto:maintainers <crate>` を 9 crate 分。
 - Pages の再デプロイ (`pages.yml`) と homepage 欄の更新。
 - OpenSSF Best Practices (project 16930) の repo URL を更新。
 
 ### omega (2 番目)
 
-- Go module path を `github.com/28io/omega` に変え、全 import を書き換えて v0.16.0 を切る (path 変更は別 module 扱い。旧 path の v0.15.2 以前は proxy に残る)。
-- Helm chart の `image.repository` 既定値を `ghcr.io/28io/omega` に変える。
+- Go module path を `github.com/dyokto/omega` に変え、全 import を書き換えて v0.16.0 を切る (path 変更は別 module 扱い。旧 path の v0.15.2 以前は proxy に残る)。
+- Helm chart の `image.repository` 既定値を `ghcr.io/dyokto/omega` に変える。
 - CONTRIBUTING を DCO 必須に変え、DCO の check を CI に足す。
-- Pages の URL 変更 (`28io.github.io/omega`)。
+- Pages の URL 変更 (`dyokto.github.io/omega`)。
 
 ## ステップ 3: zopa の移管、統合デモ、発信
 
 ### zopa
 
 - README の release URL と `cosign verify-blob` 例を更新。
-- `oci.yml` は `${GITHUB_REPOSITORY,,}` から image 名を作るので、移管後の初回 push で自動的に `ghcr.io/28io/zopa` になる。Envoy 設定例の image 参照は手で直す。
+- `oci.yml` は `${GITHUB_REPOSITORY,,}` から image 名を作るので、移管後の初回 push で自動的に `ghcr.io/dyokto/zopa` になる。Envoy 設定例の image 参照は手で直す。
 
 ### 候補: whosent
 
-`kanywst/whosent` (Go、v0.6.0、委任チェーンを読む TUI。JWT `act` / Biscuit / UCAN / macaroon) は 28io の範囲に入る。release は cosign 署名と SBOM 付き。入れるなら Homebrew tap と Scoop bucket が `kanywst/` 配下にあるので、tap の扱い (28io に tap を作るか、kanywst の tap から参照を続けるか) を先に決める。zopa の後に回す。
+`kanywst/whosent` (Go、v0.6.0、委任チェーンを読む TUI。JWT `act` / Biscuit / UCAN / macaroon) は Dyokto の範囲に入る。release は cosign 署名と SBOM 付き。入れるなら Homebrew tap と Scoop bucket が `kanywst/` 配下にあるので、tap の扱い (Dyokto に tap を作るか、kanywst の tap から参照を続けるか) を先に決める。zopa の後に回す。
 
 ### 統合デモ
 
-1 本の `28io/demo` (または visado の `deploy/` に同居) で次を通しで動かす: omega が SVID を出す → agent A が Envoy 経由で agent B を呼ぶ → visado が SVID と委任チェーンを検証し omega の AuthZEN PDP に問う → 許可なら Transaction Token を付けて通す → Envoy の proxy-wasm で zopa が細粒度のルールを判定する。`docker compose up` 一発で起動し、拒否されるケースを 1 つ入れる。
+1 本の `dyokto/demo` (または visado の `deploy/` に同居) で次を通しで動かす: omega が SVID を出す → agent A が Envoy 経由で agent B を呼ぶ → visado が SVID と委任チェーンを検証し omega の AuthZEN PDP に問う → 許可なら Transaction Token を付けて通す → Envoy の proxy-wasm で zopa が細粒度のルールを判定する。`docker compose up` 一発で起動し、拒否されるケースを 1 つ入れる。
 
 ### 発信
 
 - 各 repo の README 冒頭を揃える (ロゴ、1 行説明、status)。
-- 統合デモの手順と構成図を `28io/.github` か demo repo の README に置く。
+- 統合デモの手順と構成図を `dyokto/.github` か demo repo の README に置く。
 - dev.to に移管とデモの記事を 1 本。外部への投稿は kt の go を取ってから。
 
 ## 移管しないもの
 
 - `kanywst` の profile README、awesome-authorization、dotfiles、dotclaude、bellman。
 - `kanywst/mandatum` (archive のまま。理由は冒頭)。
-- `0-draft` の解説サイト群。28io の repo から参照するのは構わない。
+- `0-draft` の解説サイト群。Dyokto の repo から参照するのは構わない。

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-`28io` adopts the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), in full, for every repository, issue, pull request, discussion, and event under the organization.
+Dyokto adopts the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/), in full, for every repository, issue, pull request, discussion, and event under the organization.
 
 ## Reporting
 

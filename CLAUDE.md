@@ -1,6 +1,6 @@
-# 28io engineering rules
+# Dyokto engineering rules
 
-These rules apply to every repository under `github.com/28io`, for Claude Code and for human contributors. Copy this file into each repository root and add repository-specific sections below the line at the end. Where a repository's `CONTRIBUTING.md` is stricter, it wins.
+These rules apply to every repository under `github.com/dyokto`, for Claude Code and for human contributors. Copy this file into each repository root and add repository-specific sections below the line at the end. Where a repository's `CONTRIBUTING.md` is stricter, it wins.
 
 ## What we build
 
@@ -32,7 +32,7 @@ Language rules:
 - **Rust**: no `unsafe` without a `// SAFETY:` comment and a test that exercises it. No `unwrap()` / `expect()` on input-derived values. Public items have doc comments (`#![deny(missing_docs)]`). Prefer `&[u8]` and borrowed types over owned on parse paths.
 - **Zig**: allocators are passed in, never global. Request-scoped work uses an `ArenaAllocator` reset per request. `std.testing.allocator` in tests so leaks fail the build.
 
-Pick the language by where the code runs, not by preference. A new project in a language not in this table needs an issue on `28io/.github` first.
+Pick the language by where the code runs, not by preference. A new project in a language not in this table needs an issue on `dyokto/.github` first.
 
 ## Build and test
 
@@ -62,7 +62,7 @@ Behaviour changes come with tests, including at least one negative case (the req
 - Semantic versioning. Before 1.0, breaking changes bump the minor and are listed first in `CHANGELOG.md`.
 - Releases are created as drafts, assets attached, then published, so the repository can turn on immutable releases.
 - Releases are built in CI, never on a laptop. Artifacts are signed with cosign keyless and carry SLSA provenance. The README shows the exact `cosign verify` command for the current release.
-- Container images go to `ghcr.io/28io/<name>`, referenced by digest in examples.
+- Container images go to `ghcr.io/dyokto/<name>`, referenced by digest in examples.
 
 ## Security
 

@@ -10,7 +10,7 @@ Write an RFD before you:
 - depart from an RFC, Internet-Draft, or OpenID spec,
 - add a runtime dependency,
 - choose a cryptographic primitive or key format,
-- start a new repository under `28io`.
+- start a new repository under Dyokto.
 
 Everything else is an issue or a pull request.
 
@@ -36,4 +36,4 @@ An accepted RFD that later turns out wrong is superseded by a new RFD, not edite
 
 | Number | Title | State |
 | --- | --- | --- |
-| 0001 | [28io scope and what stays out](0001-scope.md) | accepted |
+| 0001 | [Dyokto scope and what stays out](0001-scope.md) | accepted |

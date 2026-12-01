@@ -1,6 +1,6 @@
 # Security policy
 
-This is the default policy for every `28io` repository that does not carry its own `SECURITY.md`. A repository's own file wins.
+This is the default policy for every Dyokto repository that does not carry its own `SECURITY.md`. A repository's own file wins.
 
 ## Reporting
 

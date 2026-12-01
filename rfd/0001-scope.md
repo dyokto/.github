@@ -1,9 +1,11 @@
-# RFD 0001: 28io scope and what stays out
+# RFD 0001: Dyokto scope and what stays out
 
 - State: accepted
 - Author: @kanywst
-- Repository: 28io/.github
+- Repository: dyokto/.github
 - Discussion: none (founding decision)
+
+The organization was created as `28io` on 2026-12-01 and renamed to Dyokto (Greek *dyo* + *okto*, 28) on 2026-12-02, before any release was cut under the old name.
 
 ## Problem
 
@@ -11,7 +13,7 @@ Projects in identity, delegation, and authorization were spread across a persona
 
 ## Decision
 
-`28io` holds software that decides what crosses a boundary: workload identity, agent delegation, authorization decisions, and enforcement at the edge. A repository joins when it has an Apache-2.0 license, a `SECURITY.md`, green CI, at least one signed release, and OpenSSF Scorecard enabled.
+Dyokto holds software that decides what crosses a boundary: workload identity, agent delegation, authorization decisions, and enforcement at the edge. A repository joins when it has an Apache-2.0 license, a `SECURITY.md`, green CI, at least one signed release, and OpenSSF Scorecard enabled.
 
 The first members are visado (Rust), omega (Go), and zopa (Zig).
 

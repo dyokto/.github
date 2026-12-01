@@ -13,6 +13,6 @@ body:
     id: change
     attributes:
       label: Proposed change
-      description: What should change. Cite the spec section if there is one. Changes to wire formats, specs, dependencies, or cryptography need an RFD (https://github.com/28io/.github/blob/main/rfd/README.md).
+      description: What should change. Cite the spec section if there is one. Changes to wire formats, specs, dependencies, or cryptography need an RFD (https://github.com/dyokto/.github/blob/main/rfd/README.md).
     validations:
       required: true

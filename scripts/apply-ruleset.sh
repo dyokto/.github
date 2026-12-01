@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Apply rulesets/main.json to a 28io repository, with that repository's required checks.
+# Apply rulesets/main.json to a Dyokto repository, with that repository's required checks.
 # Org-level rulesets need GitHub Team; on Free each public repository carries its own.
 #
-#   scripts/apply-ruleset.sh 28io/zopa "test" "lint"
+#   scripts/apply-ruleset.sh dyokto/zopa "test" "lint"
 set -euo pipefail
 
 repo=${1:?usage: apply-ruleset.sh OWNER/REPO [CHECK...]}

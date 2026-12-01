@@ -1,6 +1,6 @@
-# 28io style
+# Dyokto style
 
-How code in `28io` is written. Most of the rules are taken from TigerBeetle's [TIGER_STYLE](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md) and narrowed to what fits authorization software in three languages. The goal is the same as theirs: in order, safety, performance, then developer experience.
+How code in Dyokto is written. Most of the rules are taken from TigerBeetle's [TIGER_STYLE](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/TIGER_STYLE.md) and narrowed to what fits authorization software in three languages. The goal is the same as theirs: in order, safety, performance, then developer experience.
 
 ## Safety
 
