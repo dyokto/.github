@@ -66,7 +66,7 @@ org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 �
 
 ## 進捗 (2026-12-02)
 
-visado・omega・zopa の 3 本とも dyokto に移管済み。visado は URL の書き換えまで merge 済み (dyokto/visado#57)、omega と zopa は書き換え PR が出ている (dyokto/omega#260、dyokto/zopa#93)。bellman の registry は kanywst/bellman#508、プロフィールサイトは kanywst/kanywst.github.io#79 と #81。ホームページは https://dyokto.github.io/ (dyokto/dyokto.github.io)。
+visado・omega・zopa の 3 本とも dyokto に移管済み。visado は URL の書き換えまで merge 済み (dyokto/visado#57)、omega と zopa は書き換え PR が出ている (dyokto/omega#260、dyokto/zopa#93)。bellman の registry は kanywst/bellman#508、プロフィールサイトは kanywst/kanywst.github.io#79 と #81。ホームページは <https://dyokto.github.io/> (dyokto/dyokto.github.io)。
 
 ## ステップ 2: visado → omega の順に移管
 
