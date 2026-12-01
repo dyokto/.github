@@ -21,7 +21,6 @@ Code that sits at the boundary.
 | [visado](https://github.com/28io/visado) | `ext_authz` service for agent traffic. Verifies the workload credential and the delegation chain, asks an AuthZEN PDP, passes the result downstream as an OAuth Transaction Token. | Rust |
 | [omega](https://github.com/28io/omega) | SPIFFE-compatible workload identity and an AuthZEN 1.0 PDP in one binary. Cedar policies, federation, tamper-evident audit log, Kubernetes operator. | Go |
 | [zopa](https://github.com/28io/zopa) | Rego-shaped authorization engine for proxy-wasm. ~75 KB, arena-allocated, no dependencies. | Zig |
-| [mandatum](https://github.com/28io/mandatum) | Specification for signed, attenuating delegation chains rooted in a human sponsor. Archived at v0.2.0; visado carries the implementation forward. | Go |
 
 ## Rules
 

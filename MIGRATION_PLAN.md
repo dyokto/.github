@@ -13,9 +13,22 @@ kanywst / 0-draft に散っている認可・アイデンティティ系の実�
 
 `28io` は org 名・user 名ともに未使用 (`gh api orgs/28io` / `users/28io` が 404)。
 
+## mandatum: 再開しない、移さない (2026-12-01 決定)
+
+mandatum は `kanywst/mandatum` に archive のまま残す。28io には入れない。
+
+理由:
+
+1. **形式を使う人がいない。** mandatum の Delegation Assertion (`mdt.v` 1) を出すのは mandatum だけだった。唯一の利用者だった `kanywst/whosent` も 2026-10-12 に対応を外した (whosent#11「Mandatum was a private format nobody else produces」)。archive も同じ日。
+2. **前提が標準化の場で否定された。** AuthZEN WG は 2026-10-08 に openid/authzen#612 を「COAZ-MCP は trust-anchored な `context.agent` を定義しない。行動中の agent は検証済み OAuth token が運ぶ」で閉じた。#655 (delegation chain の property 名) でも chair が「access token に入っているはずで冗長では」と返していて、同じ方向。mandatum は `context` に独自キーで chain を載せる設計で、ここが真逆。
+3. **標準側の受け皿はもうある。** visado が AAT、asor、RFC 8693 `act` の 3 形式の委任チェーンを検証し、Transaction Token で下流に渡している。WG が向かった「token が運ぶ」路線そのもの。mandatum 独自の形式を visado に足す理由はない。
+
+移さない理由: 開発しないものを動かしても得るものがない。動かすと pkg.go.dev の module path、authzen#655 の kt のコメントにあるリンク、CHANGELOG の commit リンクがすべて redirect 頼みになる。28io の入会条件 (署名付き release が出続ける、CI 緑) にも合わない。
+
+残すもの: mandatum の仕様 (`docs/spec/delegation-assertion.md`) と threat model は、visado の設計資料として参照してよい。open のまま残っている dependabot PR #44 は archive 中で merge できないので放置で構わない。
+
 ## 判断が要る点
 
-- **mandatum は archive 済み**。README に「no longer developed」と書いてあり、委任チェーンの検証は visado の `visado-chain` / `chain-aat` / `chain-asor` / `chain-act` が持っている。この計画では mandatum を「仕様の原本」として archive のまま移し、主役は visado に置く。開発を再開するなら、visado の chain crate との役割分担を先に決める (kt の判断)。
 - **DCO が揃っていない**。visado / zopa / mandatum は必須、omega は「不要」と CONTRIBUTING に明記。org のルール (`CLAUDE.md`) は DCO 必須に揃えるので、omega の CONTRIBUTING と CI を移管時に変える。
 
 ## 住み分け
@@ -24,13 +37,15 @@ kanywst / 0-draft に散っている認可・アイデンティティ系の実�
 
 | 置き場 | 置くもの | 例 |
 | --- | --- | --- |
-| `28io` | 認可・アイデンティティ・境界の実装と仕様 | visado, omega, zopa, mandatum |
+| `28io` | 認可・アイデンティティ・境界の実装と仕様 | visado, omega, zopa |
 | `0-draft` | 解説サイト、調査、私用の repo | athenz-man, identity-deep-dive, vpn-is-the-door, wtfe2 |
-| `kanywst` | プロフィール、ネタ、個人ユーティリティ、キュレーション | profile README (将棋)、awesome-authorization、dotfiles、bellman |
+| `kanywst` | プロフィール、ネタ、個人ユーティリティ、キュレーション、archive 済みのもの | profile README (将棋)、awesome-authorization、dotfiles、bellman、mandatum |
 
 28io に入れる条件: Apache-2.0、`SECURITY.md`、CI 緑、署名付き release が 1 本以上、Scorecard 有効。満たさない repo は入れない。
 
 ## ステップ 1: org 作成とプロファイル反映
+
+状態 (2026-12-01): 1・3・5 と 2 の 2FA 以外は済み。`scripts/bootstrap-org.sh` で org 設定と `28io/.github` の push まで反映した。残りは 2FA 必須化、avatar、6。
 
 org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 の大半をやる (2FA 必須化と avatar のアップロードだけ手作業)。
 
@@ -41,7 +56,9 @@ org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 �
 5. 反映後、`github.com/28io` でバナーが表示されることを確認。プロフィールはバナーを `raw.githubusercontent.com/28io/.github/main/assets/banner.svg` で参照しているので、push 前は表示されない。
 6. org secret に `claude-review.yml` が使う secret を登録し、対象 repo を選択。
 
-## ステップ 2: visado → mandatum の順に移管
+## ステップ 2: visado → omega の順に移管
+
+mandatum を外したので、ステップ 2 は visado と、visado が問い合わせる PDP である omega の組にする。2 つ揃えば統合デモの骨格が 28io の中だけで組める。
 
 transfer そのものは redirect が効くので壊れにくい。壊れるのは、URL を名前で焼き込んでいる外部の仕組み。repo ごとに下の共通チェックを回す。
 
@@ -64,25 +81,23 @@ transfer そのものは redirect が効くので壊れにくい。壊れるの�
 - Pages の再デプロイ (`pages.yml`) と homepage 欄の更新。
 - OpenSSF Best Practices (project 16930) の repo URL を更新。
 
-### mandatum (2 番目、archive のまま)
-
-1. 残っている open PR を close。
-2. unarchive → transfer → README の archive 注記に「visado に引き継いだ」を一行足す → 再 archive。
-3. Go module path は `github.com/kanywst/mandatum` のまま触らない。開発を再開しない限り新しい tag を打たないので、module path を変える理由がない。既存の `go get` は proxy に残る v0.2.0 で動く。
-
-## ステップ 3: omega / zopa の移管、統合デモ、発信
-
-### omega
+### omega (2 番目)
 
 - Go module path を `github.com/28io/omega` に変え、全 import を書き換えて v0.16.0 を切る (path 変更は別 module 扱い。旧 path の v0.15.2 以前は proxy に残る)。
 - Helm chart の `image.repository` 既定値を `ghcr.io/28io/omega` に変える。
 - CONTRIBUTING を DCO 必須に変え、DCO の check を CI に足す。
 - Pages の URL 変更 (`28io.github.io/omega`)。
 
+## ステップ 3: zopa の移管、統合デモ、発信
+
 ### zopa
 
 - README の release URL と `cosign verify-blob` 例を更新。
 - `oci.yml` は `${GITHUB_REPOSITORY,,}` から image 名を作るので、移管後の初回 push で自動的に `ghcr.io/28io/zopa` になる。Envoy 設定例の image 参照は手で直す。
+
+### 候補: whosent
+
+`kanywst/whosent` (Go、v0.6.0、委任チェーンを読む TUI。JWT `act` / Biscuit / UCAN / macaroon) は 28io の範囲に入る。release は cosign 署名と SBOM 付き。入れるなら Homebrew tap と Scoop bucket が `kanywst/` 配下にあるので、tap の扱い (28io に tap を作るか、kanywst の tap から参照を続けるか) を先に決める。zopa の後に回す。
 
 ### 統合デモ
 
@@ -97,4 +112,5 @@ transfer そのものは redirect が効くので壊れにくい。壊れるの�
 ## 移管しないもの
 
 - `kanywst` の profile README、awesome-authorization、dotfiles、dotclaude、bellman。
+- `kanywst/mandatum` (archive のまま。理由は冒頭)。
 - `0-draft` の解説サイト群。28io の repo から参照するのは構わない。
