@@ -31,6 +31,12 @@ mandatum は `kanywst/mandatum` に archive のまま残す。28io には入れ�
 
 - **DCO が揃っていない**。visado / zopa / mandatum は必須、omega は「不要」と CONTRIBUTING に明記。org のルール (`CLAUDE.md`) は DCO 必須に揃えるので、omega の CONTRIBUTING と CI を移管時に変える。
 
+## GitHub Free の制約 (2026-12 時点で docs を確認)
+
+- org 単位の ruleset と required workflows は Team 以上が必要。Free では repo ごとに ruleset を張る (`scripts/apply-ruleset.sh OWNER/REPO "check" ...` で `rulesets/main.json` を当てる)。
+- `.github` repo の SECURITY / CONTRIBUTING / CODE_OF_CONDUCT / SUPPORT / issue forms / PR template は、自前のファイルを持たない repo に継承される。LICENSE は継承されない。issue template は repo に 1 つでもあると org の既定が丸ごと無視される。
+- 共通 CI は `workflow-templates/` (actions-audit: zizmor + actionlint) から各 repo に入れる。
+
 ## 住み分け
 
 28io に置くのは、出荷していて、仕様に紐づき、release に署名があるものだけ。
@@ -57,6 +63,10 @@ org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 �
 6. org secret に `claude-review.yml` が使う secret を登録し、対象 repo を選択。
 
 ## ステップ 2: visado → omega の順に移管
+
+状態 (2026-12-02): visado は移管済み (secrets・environment・ruleset・Pages は引き継がれた)。URL の書き換えは 28io/visado#57、kanywst 側の参照は kanywst.github.io#79 と bellman#508。omega は org 名の再検討が終わるまで止める (名前を変えるなら、移管済みの repo が少ないうちに変えるほうが安い)。
+
+残る visado 固有の作業: release.yml は release を publish してから asset を upload するので、immutable releases を有効にする前に「draft で作成 → upload → publish」に変える。crates.io の owner に `github:28io:maintainers` を足す (team は作成済み。crates.io の token が要るので kt が実行)。OpenSSF Best Practices (project 16930) の repo URL 更新 (Web のみ)。
 
 mandatum を外したので、ステップ 2 は visado と、visado が問い合わせる PDP である omega の組にする。2 つ揃えば統合デモの骨格が 28io の中だけで組める。
 

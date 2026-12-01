@@ -6,6 +6,8 @@ These rules apply to every repository under `github.com/28io`, for Claude Code a
 
 Software that sits at a boundary and decides what crosses it: workload identity, delegation, authorization, edge enforcement. A change that does not serve that is a separate repository, not a feature.
 
+Read with this file: [STYLE.md](STYLE.md) (assertions, bounds, naming, memory per language), [rfd/README.md](rfd/README.md) (when a decision needs an RFD), [AI_POLICY.md](AI_POLICY.md), and [SECURITY.md](SECURITY.md).
+
 ## Design rules
 
 1. **One artifact.** A project ships as one static binary, one wasm module, or one library. No required sidecar, daemon, or external service to run the default path.
@@ -58,6 +60,7 @@ Behaviour changes come with tests, including at least one negative case (the req
 ## Releases
 
 - Semantic versioning. Before 1.0, breaking changes bump the minor and are listed first in `CHANGELOG.md`.
+- Releases are created as drafts, assets attached, then published, so the repository can turn on immutable releases.
 - Releases are built in CI, never on a laptop. Artifacts are signed with cosign keyless and carry SLSA provenance. The README shows the exact `cosign verify` command for the current release.
 - Container images go to `ghcr.io/28io/<name>`, referenced by digest in examples.
 

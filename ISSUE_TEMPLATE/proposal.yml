@@ -1,0 +1,18 @@
+name: Proposal
+description: A change to behaviour, a wire format, a dependency, or scope.
+type: Feature
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or wrong today, with evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: What should change. Cite the spec section if there is one. Changes to wire formats, specs, dependencies, or cryptography need an RFD (https://github.com/28io/.github/blob/main/rfd/README.md).
+    validations:
+      required: true

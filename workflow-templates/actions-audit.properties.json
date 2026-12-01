@@ -1,0 +1,6 @@
+{
+  "name": "Actions audit",
+  "description": "zizmor and actionlint over the repository's workflows, on every change under .github.",
+  "categories": ["Automation"],
+  "filePatterns": [".github/workflows/.*\\.ya?ml$"]
+}
