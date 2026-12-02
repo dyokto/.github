@@ -5,15 +5,21 @@
 
 **Says who?**
 
-Dyokto makes authentication and authorization software: the part of a system that checks who you are and what you are allowed to do. One maintainer, three projects, none of them 1.0 yet.
+Dyokto makes authentication and authorization software: the part of a system that checks who you are and what you are allowed to do. One maintainer, nine projects, most of them still before 1.0.
 
 **[dyokto.github.io](https://dyokto.github.io)**
 
-| Project | What it does | Language | Status |
-| --- | --- | --- | --- |
-| [visado](https://github.com/dyokto/visado) | Checks every request behind Envoy: workload credential, delegation chain, policy decision. Passes the answer on as an OAuth transaction token. | Rust | v0.4, pre-alpha |
-| [omega](https://github.com/dyokto/omega) | Workload identity and authorization decisions in one binary: SPIFFE, an AuthZEN PDP, a tamper-evident audit log. | Go | v0.15, pre-1.0 |
-| [zopa](https://github.com/dyokto/zopa) | A ~75 KB policy engine that runs inside the proxy as WebAssembly. | Zig | v0.8, alpha |
+| | Project | What it does | Language | Status |
+| --- | --- | --- | --- | --- |
+| At the door | [visado](https://github.com/dyokto/visado) | Checks every request behind Envoy: workload credential, delegation chain, policy decision. | Rust | v0.4, pre-alpha |
+|  | [zopa](https://github.com/dyokto/zopa) | A ~75 KB policy engine that runs inside the proxy as WebAssembly. | Zig | v0.8, alpha |
+|  | [opa-authzen-plugin](https://github.com/dyokto/opa-authzen-plugin) | Open Policy Agent answering the OpenID AuthZEN Authorization API. | Go | v0.12 |
+| Identity and decisions | [omega](https://github.com/dyokto/omega) | SPIFFE workload identity and an AuthZEN PDP in one binary, with a tamper-evident audit log. | Go | v0.15, pre-1.0 |
+|  | [wimsey](https://github.com/dyokto/wimsey) | Reference implementation of the IETF WIMSE drafts. | Rust | v0.10 |
+| Agents | [mcp-opa-authz](https://github.com/dyokto/mcp-opa-authz) | MCP server that gives AI agents authorization answers from Rego or any AuthZEN PDP. | Go | v0.7 |
+|  | [whosent](https://github.com/dyokto/whosent) | Reads a delegation chain and shows who is at the root and where authority narrows. | Go | v0.6 |
+| Inspection | [y509](https://github.com/dyokto/y509) | X.509 chain inspector that catches what browsers forgive. | Go | v1.17 |
+|  | [spiffe-compliance-checker](https://github.com/dyokto/spiffe-compliance-checker) | Checks SPIFFE artifacts against every MUST in the spec. | Go | v0.8 |
 
 | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/says-who.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/who-are-you.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/denied.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/allowed.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/expired.png" width="72" alt=""> | <img src="https://raw.githubusercontent.com/dyokto/.github/main/assets/mascot/forged.png" width="72" alt=""> |
 | --- | --- | --- | --- | --- | --- |

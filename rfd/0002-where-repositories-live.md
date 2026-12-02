@@ -30,11 +30,7 @@ Rules that follow:
 
 ## Current placement
 
-Moved to Dyokto: visado, omega, zopa.
-
-Fit the scope and are proposed to move: opa-authzen-plugin, wimsey, whosent, spiffe-compliance-checker (gets the org default `SECURITY.md` on arrival), y509 (X.509 chain verification is authentication infrastructure).
-
-Fits the scope but not the bar: mcp-opa-authz, which is MIT-licensed. It moves after a relicense to Apache-2.0 or stays personal.
+Moved to Dyokto: visado, omega, zopa (2026-12-01/02), and opa-authzen-plugin, wimsey, whosent, spiffe-compliance-checker, y509 and mcp-opa-authz (2026-12-02/03; mcp-opa-authz relicensed from MIT to Apache-2.0 first).
 
 Not yet: a2acode. It bridges ACP coding agents to A2A; its approval gate is a careful enforcement point (fail-closed answers bound to the request they name), but the decision comes from the caller, and nobody deploys it as a checkpoint. It becomes a candidate when its approvals can be decided by an AuthZEN PDP instead of a hand-typed answer.
 
