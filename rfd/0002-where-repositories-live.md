@@ -36,6 +36,8 @@ Fit the scope and are proposed to move: opa-authzen-plugin, wimsey, whosent, spi
 
 Fits the scope but not the bar: mcp-opa-authz, which is MIT-licensed. It moves after a relicense to Apache-2.0 or stays personal.
 
+Not yet: a2acode. It bridges ACP coding agents to A2A; its approval gate is a careful enforcement point (fail-closed answers bound to the request they name), but the decision comes from the caller, and nobody deploys it as a checkpoint. It becomes a candidate when its approvals can be decided by an AuthZEN PDP instead of a hand-typed answer.
+
 Stay in `kanywst`: kwangmyong, howbad, trust-me-bro, brtc, wtfi2, wtfi3, prpr, chonk, matinee, gitsona, a2acode, awesome-authorization, the tap and bucket, dotfiles, the maintenance registry, the profile site, and the archive of mandatum.
 
 Stay in `0-draft`: authz-playground, zanzibar-paper, and every explainer, deep dive and site.
