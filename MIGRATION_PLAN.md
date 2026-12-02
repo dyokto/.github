@@ -64,6 +64,26 @@ org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 �
 5. 反映後、`github.com/dyokto` でバナーが表示されることを確認。プロフィールはバナーを `raw.githubusercontent.com/dyokto/.github/main/assets/banner.svg` で参照しているので、push 前は表示されない。
 6. org secret に `claude-review.yml` が使う secret を登録し、対象 repo を選択。
 
+## ゴール
+
+Dyokto は、認証・認可を「関所」として作る会社とコミュニティの器。最初の到達点は次の 3 つ。
+
+1. **一つの話として動く**: visado・omega・zopa が別々の repo ではなく、「omega が身元を出し、visado が関所で確かめ、zopa が proxy の中で判定する」一本の構成として `docker compose up` 一発で動き、拒否のケースまで見せられる。
+2. **外から見て一つの組織に見える**: どの repo も同じ規約 (DCO、SHA 固定、署名付き release、SECURITY、ブランド) で揃っていて、置き場所のルール (RFD 0002) どおりに repo が集まっている。
+3. **外の人が来る**: 立ち上げの発信をして、外部の star・issue・PR・採用が 1 つでも来る。
+
+## 残っている道のり (2026-12-02 時点)
+
+| # | やること | 状態 |
+| --- | --- | --- |
+| 1 | 統合デモ (`dyokto/demo` か visado の `deploy/`)。omega の SVID → Envoy → visado → omega の AuthZEN PDP → zopa の順で通し、401 / 403 / 200 を出す | 未着手 |
+| 2 | RFD 0002 で移すと決めた repo の移管: opa-authzen-plugin、wimsey、whosent、spiffe-compliance-checker、y509 | kt の go 待ち (外向き) |
+| 3 | mcp-opa-authz の扱い (MIT → Apache-2.0 に変えて移すか、個人に残すか) | kt の判断待ち |
+| 4 | 規約の適用: omega の DCO (CONTRIBUTING と CI)、全 repo に actions-audit (zizmor + actionlint)、visado の release を draft 先行にして immutable releases を有効化 | 未着手 |
+| 5 | 各 repo の README 冒頭をブランドに揃える (lockup、1 行、状態) | 未着手 |
+| 6 | 立ち上げの発信: dev.to の記事 1 本と、kanywst のプロフィール README からの導線 | 外向き。文面を見せてから |
+| 7 | 商標の事前調査 (J-PlatPat と USPTO で「dyokto」、区分 9 / 42) | 未着手 |
+
 ## 進捗 (2026-12-02)
 
 visado・omega・zopa の 3 本とも dyokto に移管済み。visado は URL の書き換えまで merge 済み (dyokto/visado#57)、omega と zopa は書き換え PR が出ている (dyokto/omega#260、dyokto/zopa#93)。bellman の registry は kanywst/bellman#508、プロフィールサイトは kanywst/kanywst.github.io#79 と #81。ホームページは <https://dyokto.github.io/> (dyokto/dyokto.github.io)。

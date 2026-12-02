@@ -37,3 +37,4 @@ An accepted RFD that later turns out wrong is superseded by a new RFD, not edite
 | Number | Title | State |
 | --- | --- | --- |
 | 0001 | [Dyokto scope and what stays out](0001-scope.md) | accepted |
+| 0002 | [Where repositories live](0002-where-repositories-live.md) | accepted |
