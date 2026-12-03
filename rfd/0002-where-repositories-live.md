@@ -26,11 +26,13 @@ Rules that follow:
 3. **Security that is not auth stays personal.** Leak finders, brute-force calculators and pre-install audits are security tools but not authentication or authorization; they stay in `kanywst` unless this RFD is superseded to widen the scope.
 4. **Moving out of Dyokto is archiving.** A Dyokto project that stops is archived in place with a pointer, not moved back.
 5. **New repositories start in the right place.** Nothing is created in `kanywst` "for now" and moved later; transfers cost redirects, Pages URLs and signing identities.
-6. **Distribution follows the project.** A Dyokto project that ships through Homebrew or Scoop keeps using the `kanywst` tap and bucket until Dyokto has its own; the formula points at the Dyokto repository.
+6. **Distribution follows the project.** A Dyokto project that ships through Homebrew or Scoop keeps using the `kanywst` tap and bucket until Dyokto has its own; the formula points at the Dyokto repository. Tools that run on a developer's machine ship through Homebrew; servers that run behind a proxy or in a cluster (visado, omega, portero) and wasm modules (zopa) ship as release binaries and images only.
 
 ## Current placement
 
 Moved to Dyokto: visado, omega, zopa (2026-12-01/02), and opa-authzen-plugin, wimsey, whosent, spiffe-compliance-checker, y509 and mcp-opa-authz (2026-12-02/03; mcp-opa-authz relicensed from MIT to Apache-2.0 first), and mustbreak (2026-12-03; its actions pinned to commit SHAs and OpenSSF Scorecard added first).
+
+Started in Dyokto: saysno, laissez and portero (2026-12-04).
 
 Not yet: a2acode. It bridges ACP coding agents to A2A; its approval gate is a careful enforcement point (fail-closed answers bound to the request they name), but the decision comes from the caller, and nobody deploys it as a checkpoint. It becomes a candidate when its approvals can be decided by an AuthZEN PDP instead of a hand-typed answer.
 
