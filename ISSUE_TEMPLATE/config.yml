@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Question or idea
+    url: https://github.com/dyokto/.github/discussions
+    about: Ask in Discussions.
   - name: Security vulnerability
     url: https://github.com/dyokto/.github/blob/main/SECURITY.md
     about: Report privately through the repository's Security tab. Never in a public issue.

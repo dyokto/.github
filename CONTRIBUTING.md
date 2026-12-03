@@ -2,6 +2,10 @@
 
 This is the default guide for Dyokto repositories. A repository's own `CONTRIBUTING.md` adds its build and test commands and wins where the two differ.
 
+## Where to start
+
+Issues labelled [`good first issue`](https://github.com/search?q=org%3Adyokto+label%3A%22good+first+issue%22+state%3Aopen&type=issues) are small and say what done looks like. Comment on one before you start so two people do not do the same work. Questions go to [Discussions](https://github.com/dyokto/.github/discussions).
+
 ## Before you write code
 
 - **Bugs**: open an issue with a reproduction. If it is a security bug, follow [SECURITY.md](https://github.com/dyokto/.github/blob/main/SECURITY.md) instead.
