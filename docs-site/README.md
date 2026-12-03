@@ -48,7 +48,7 @@ The quick start takes a reader from nothing to one denied and one allowed result
 Commands whose output matters go in ```` ```console ```` blocks, each command after a `$` prompt; the copy button copies only the commands. `website/scripts/quickstart-test.mjs` runs every such block from the repository root and fails when an exit code or output differs:
 
 - `...` on its own line matches any number of lines, and `[..]` matches any text within a line.
-- `<!-- test: exit=1 -->` on the line before a block expects that exit code from its last command.
+- `<!-- test: exit=1 -->` on the line before a block expects that exit code from its last command; `exit=nonzero` accepts any failure, for codes that differ between platforms (curl exits 56 on macOS and 7 on Linux for a refused CONNECT).
 - `<!-- test: skip -->` skips a block, for commands that need network, a cloud account or a release download.
 - A command with no output to show (a build, a server started with `&`) goes in a ```` ```sh ```` block without the prompt, because markdownlint (MD014) rejects a `console` block whose commands print nothing. Put `<!-- test: run -->` before it to have CI run it too; a `sh` block without that marker is not run.
 - `quickstart` in `site.config.mjs` sets a setup command (usually the build), what to add to `PATH`, and replacements applied to both sides, such as versions.
