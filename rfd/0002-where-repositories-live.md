@@ -30,7 +30,7 @@ Rules that follow:
 
 ## Current placement
 
-Moved to Dyokto: visado, omega, zopa (2026-12-01/02), and opa-authzen-plugin, wimsey, whosent, spiffe-compliance-checker, y509 and mcp-opa-authz (2026-12-02/03; mcp-opa-authz relicensed from MIT to Apache-2.0 first).
+Moved to Dyokto: visado, omega, zopa (2026-12-01/02), and opa-authzen-plugin, wimsey, whosent, spiffe-compliance-checker, y509 and mcp-opa-authz (2026-12-02/03; mcp-opa-authz relicensed from MIT to Apache-2.0 first), and mustbreak (2026-12-03; its actions pinned to commit SHAs and OpenSSF Scorecard added first).
 
 Not yet: a2acode. It bridges ACP coding agents to A2A; its approval gate is a careful enforcement point (fail-closed answers bound to the request they name), but the decision comes from the caller, and nobody deploys it as a checkpoint. It becomes a candidate when its approvals can be decided by an AuthZEN PDP instead of a hand-typed answer.
 
