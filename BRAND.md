@@ -44,6 +44,7 @@ The canonical face is the logo. The other expressions are the mascot and never s
 | `assets/mark-light.png`, `assets/mark-dark.png` | the mark, 512 px; the light one is the org avatar |
 | `assets/lockup-light.png`, `assets/lockup-dark.png` | mark and wordmark side by side |
 | `assets/favicon.svg`, `assets/favicon-32.png`, `assets/favicon-16.png` | a simplified redraw for small sizes: head, two eye bars, mouth, stamp |
+| `assets/banner-light.png`, `assets/banner-dark.png` | the org profile banner: the six faces in a lineup; rebuilt by `assets/src/banner.sh` |
 | `assets/src/v1-sheet.jpeg` | the generated sheet everything above was cut from |
 
 ## Don't
