@@ -25,7 +25,7 @@ Then:
 
 1. Fill in `website/site.config.mjs`; [site.config.example.mjs](site.config.example.mjs) explains every field.
 2. Write `docs/quickstart.md` (below).
-3. In `.github/workflows/pages.yml`, replace `# __TOOLCHAIN__` with the setup step the quick start needs (`actions/setup-go`, the Rust toolchain, Zig), pinned to the same SHA as the repository's `ci.yml`.
+3. In `.github/workflows/pages.yml`, add the source paths the quick start builds under `# __SOURCE_PATHS__`, and replace `# __TOOLCHAIN__` with the setup step the quick start needs (`actions/setup-go`, the Rust toolchain, Zig), pinned to the same SHA as the repository's `ci.yml`.
 4. Link the quick start and the site from the README.
 5. After the pull request merges, set **Settings → Pages → Source** to **GitHub Actions** and the repository's website to the site URL:
 
@@ -50,7 +50,10 @@ Commands whose output matters go in ```` ```console ```` blocks, each command af
 - `...` on its own line matches any number of lines, and `[..]` matches any text within a line.
 - `<!-- test: exit=1 -->` on the line before a block expects that exit code from its last command.
 - `<!-- test: skip -->` skips a block, for commands that need network, a cloud account or a release download.
+- A command with no output to show (a build, a server started with `&`) goes in a ```` ```sh ```` block without the prompt, because markdownlint (MD014) rejects a `console` block whose commands print nothing. Put `<!-- test: run -->` before it to have CI run it too; a `sh` block without that marker is not run.
 - `quickstart` in `site.config.mjs` sets a setup command (usually the build), what to add to `PATH`, and replacements applied to both sides, such as versions.
+
+The quick start runs from the repository root, so add any directory it creates (build output, keys, downloads) to `.gitignore`.
 
 Prefer the repository's own fixtures over invented examples, so the page and the tests share one source. Do not put timings in the quick start unless CI measures them.
 

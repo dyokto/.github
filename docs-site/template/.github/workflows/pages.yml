@@ -12,6 +12,9 @@ on:
       - "docs/**"
       - "*.md"
       - ".github/workflows/pages.yml"
+      # __SOURCE_PATHS__: add what the quick start builds (go.mod and *.go,
+      # Cargo.toml and crates/**, build.zig and src/**) so a code change that
+      # alters the output runs the quick start again.
   pull_request:
     paths: *site-paths
   workflow_dispatch:

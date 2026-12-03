@@ -21,6 +21,9 @@ export default {
   primaryDoc: { slug: 'usage', label: 'Usage' },
   // One sentence for the "Signed releases" block on the homepage.
   verify: undefined,
+  // The "Fails closed" block on the homepage: a sentence that replaces the
+  // default, or false to leave it out (for example a read-only inspector).
+  failClosed: undefined,
   // Repository Markdown -> site pages, in sidebar order. `group` puts a page in
   // a sidebar group; `title` overrides the file's `# Heading`; `optional` skips a
   // missing file instead of failing the build. A page with slug "quickstart" is
