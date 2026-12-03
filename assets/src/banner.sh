@@ -55,5 +55,5 @@ for j in 0 1 2 3 4 5; do
   cmd+=("$T/l$j.png" -geometry +$((SLOT0 + j*GAP))+$((FLOOR + 18)) -composite)
 done
 cmd+=(-fill "$INK" -font "$SANS" -pointsize 104 -annotate +$((SLOT0 + (GAP - FACE)/2 - 6))+158 "Says who?")
-cmd+=("$OUT")
+cmd+=(-depth 8 -define png:exclude-chunks=date,time "$OUT")
 "${cmd[@]}"
