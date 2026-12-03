@@ -61,6 +61,7 @@ jobs:
             --offline
             --no-progress
             --include-fragments
+            --exclude-path '\.txt$'
             --root-dir ${{ runner.temp }}/site
             --index-files index.html
             ${{ runner.temp }}/site/__NAME__
