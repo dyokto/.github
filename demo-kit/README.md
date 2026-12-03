@@ -24,7 +24,7 @@ Change files marked "kit" here first and copy them out, so every demo keeps the 
 4. **Hide the setup, then wait for it.** `setup.sh` runs between `Hide` and `Show`, and the tape waits for a marker it prints (`echo "SETUP""_OK"`, split so the typed line does not match). A setup that fails never prints it, so the render fails instead of recording a broken demo.
 5. **Wait, do not guess.** After each command, `Wait` until the prompt is back (`Set WaitPattern` in `common.tape` matches the orange `$` prompt), then `Sleep` for reading time: about 1 s per 10 lines of output, at least 3 s on the last screen. `Wait+Screen /regex/` only sees the top of the buffer once output scrolls, so match what stays on screen, or use plain `Wait`.
 6. **Set lines first.** vhs ignores a `Set` that comes after any other command. A demo that needs another size sets `Width` and `Height` on the first lines of `demo.tape`.
-7. **Clean up.** End the tape with a hidden `demo_cleanup` that stops servers and removes temporary files.
+7. **Clean up.** End the tape with a hidden `demo_cleanup` that stops servers and removes temporary files, then `Sleep 500ms` so it runs before vhs exits. Start servers as plain background jobs, never `disown` or `nohup`: if vhs exits first, the shell's SIGHUP still stops them, and the next render does not find its port taken. Define `demo_cleanup` before starting anything, and call it when setup fails.
 8. **Size budget.** Each GIF under 1 MB for a CLI and under 3 MB for a TUI. Shorten the story before lowering the resolution.
 
 ## README
