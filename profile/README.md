@@ -1,9 +1,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dyokto/.github/main/assets/banner-dark.png">
-  <img alt="Says who? Six dyokto faces in a police lineup, labelled says who?, 401, 403, expired, forged, and fine." src="https://raw.githubusercontent.com/dyokto/.github/main/assets/banner-light.png">
+  <img alt="Says who? The dyokto officer in a police lineup with five faces labelled 401, 403, expired, forged, and fine." src="https://raw.githubusercontent.com/dyokto/.github/main/assets/banner-light.png">
 </picture>
 
-Software that decides what crosses a boundary in your system: workload identity, delegation, policy for services and AI agents, enforcement at the edge, and inspection. Open source, mostly pre-1.0.
+Software that decides what crosses a boundary in your system: workload identity, delegation, policy for services and AI agents, enforcement at the edge, and inspection. Open source, mostly before 1.0.
 
 **[dyokto.github.io](https://dyokto.github.io)** · [Good first issues](https://github.com/search?q=org%3Adyokto+label%3A%22good+first+issue%22+state%3Aopen&type=issues) · [Discussions](https://github.com/dyokto/.github/discussions)
 
