@@ -81,7 +81,7 @@ Dyokto は、認証・認可を「関所」として作る会社とコミュニ�
 | 3 | mcp-opa-authz の扱い (MIT → Apache-2.0 に変えて移すか、個人に残すか) | kt の判断待ち |
 | 4 | 規約の適用: omega の DCO (CONTRIBUTING と CI)、全 repo に actions-audit (zizmor + actionlint)、visado の release を draft 先行にして immutable releases を有効化 | 未着手 |
 | 5 | 各 repo の README 冒頭をブランドに揃える (lockup、1 行、状態) | 未着手 |
-| 6 | 立ち上げの発信: dev.to の記事 1 本と、kanywst のプロフィール README からの導線 | 外向き。文面を見せてから |
+| 6 | 立ち上げの発信: dev.to の記事 1 本と、kanywst のプロフィール README からの導線 | 記事は 0-draft/dev.to#35 (下書き、`published: false`)。入口として good first issue を 9 repo に 13 本 (2026-12-03)、Discussions を dyokto/.github で有効化、CONTRIBUTING / SUPPORT / ホームページ / org profile から導線。公開とプロフィール README の導線は未 |
 | 7 | 商標の事前調査 (J-PlatPat と USPTO で「dyokto」、区分 9 / 42) | 未着手 |
 
 ## 進捗 (2026-12-02)
