@@ -73,6 +73,8 @@ Behaviour changes come with tests, including at least one negative case (the req
 
 READMEs and docs state what the thing does, what it does not do, and its status. No "next-generation", "revolutionary", "seamless", "blazing", or "enterprise-grade". If a claim needs an adjective, it needs a number instead.
 
+A README opens with a terminal demo recorded by vhs, built from [demo-kit/](demo-kit/README.md): one story under 30 seconds, offline, the same frames on every render, in dark and light. The demo is re-rendered in the pull request that changes what it shows.
+
 ---
 
 <!-- Repository-specific rules go below. -->
