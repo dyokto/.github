@@ -42,4 +42,6 @@ Dyokto makes authentication and authorization software: the part of a system tha
 | --- | --- | --- | --- | --- | --- |
 | says who? | 401 | 403 | fine. | expired | forged |
 
+Want to help? Pick a [good first issue](https://github.com/search?q=org%3Adyokto+label%3A%22good+first+issue%22+state%3Aopen&type=issues), or ask in [Discussions](https://github.com/dyokto/.github/discussions).
+
 Security problems go to the repository's Security tab, privately, not to an issue.
