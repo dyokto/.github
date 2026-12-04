@@ -7,6 +7,10 @@ export default {
   // Where the site is served, when not /<name>. Leave unset.
   base: undefined,
   license: 'Apache-2.0',
+  // A stylesheet loaded after the shared theme, for project colours and fonts:
+  // any --sl-color-* or --dy-* variable in src/styles/theme.css can be set here.
+  // Keep it under website/src/custom/, which init.sh does not replace.
+  css: undefined,
   // <meta name="description">, llms.txt summary and og.png. One sentence.
   description: 'What the project does, in one sentence.',
   // The homepage headline, one entry per line. Say what it does, not how good it is.
