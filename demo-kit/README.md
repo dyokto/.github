@@ -56,6 +56,7 @@ It needs vhs v0.12.1 with ttyd, ffmpeg, a Chrome, [JetBrains Mono](https://www.j
 
 ## Known vhs v0.12.1 issues
 
+- vhs v0.12.0 plays the whole tape, prints "Creating ..." and exits 0 without writing the GIF. `render.sh` deletes each GIF before rendering, checks that the new one starts with `GIF8` and ends with `;`, and refuses another vhs version in CI.
 - At the default 50 fps, frames are dropped and the GIF plays up to three times too fast ([vhs#88](https://github.com/charmbracelet/vhs/issues/88)). `common.tape` sets 25 fps, measured at 99% of real time.
 - `Wait+Screen` reads the top of the buffer, not the visible screen, once output has scrolled.
 - vhs trims the trailing space of the line `Wait` checks, so the prompt pattern is `/^\$\s*$/`, not `/\$ $/`.
