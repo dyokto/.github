@@ -4,8 +4,9 @@
     python3 docs-site/make-brand.py NAME "One-line description" OUT_DIR
 
 Writes OUT_DIR/src/assets/mark-light.png, OUT_DIR/src/assets/mark-dark.png and
-OUT_DIR/public/og.png (1200x630). The dark mark is the light one with paper and
-ink swapped for ink and light ink (BRAND.md colors); the orange stamp is kept.
+OUT_DIR/public/og.png (1200x630). Both marks have a transparent background; the
+light one is drawn in ink, the dark one in light ink (BRAND.md colors), and
+colored pixels are kept.
 A project without a mark of its own gets the dyokto mark.
 """
 import os
@@ -15,8 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 INK = (0x12, 0x12, 0x14)
 PAPER = (0xF4, 0xF1, 0xEA)
-LIGHT_INK = (0xEC, 0xE7, 0xDF)
-SOFT = (0x57, 0x53, 0x4B)
+LIGHT_INK = (0xE6, 0xED, 0xF3)
+SOFT = (0x52, 0x60, 0x6B)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "..", "assets")
 
@@ -25,17 +26,24 @@ def lum(c):
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 
 
-def to_dark(img):
+def cut_out(img, ink):
+    """The mark with its paper made transparent and its ink drawn in `ink`.
+
+    Gray pixels become `ink` with an alpha from how dark they were, so the
+    anti-aliased edges survive on any background. Colored pixels (a project's
+    accent) are kept as they are.
+    """
     lo, hi = lum(INK), lum(PAPER)
-    out = img.copy()
-    px = out.load()
-    for y in range(out.height):
-        for x in range(out.width):
-            r, g, b = px[x, y][:3]
-            if max(r, g, b) - min(r, g, b) > 60:  # the stamp, or anything colored
+    out = Image.new("RGBA", img.size)
+    src, dst = img.load(), out.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b = src[x, y][:3]
+            if max(r, g, b) - min(r, g, b) > 60:
+                dst[x, y] = (r, g, b, 255)
                 continue
             t = min(1.0, max(0.0, (lum((r, g, b)) - lo) / (hi - lo)))
-            px[x, y] = tuple(round(LIGHT_INK[i] * (1 - t) + INK[i] * t) for i in range(3))
+            dst[x, y] = (*ink, round(255 * (1 - t)))
     return out
 
 
@@ -72,18 +80,19 @@ def main():
     light = Image.open(src).convert("RGB").resize((256, 256), Image.LANCZOS)
     os.makedirs(os.path.join(out, "src", "assets"), exist_ok=True)
     os.makedirs(os.path.join(out, "public"), exist_ok=True)
-    light.save(os.path.join(out, "src", "assets", "mark-light.png"), optimize=True)
-    to_dark(light).save(os.path.join(out, "src", "assets", "mark-dark.png"), optimize=True)
+    cut_out(light, INK).save(os.path.join(out, "src", "assets", "mark-light.png"), optimize=True)
+    cut_out(light, LIGHT_INK).save(os.path.join(out, "src", "assets", "mark-dark.png"), optimize=True)
 
-    og = Image.new("RGB", (1200, 630), PAPER)
-    og.paste(Image.open(src).convert("RGB").resize((400, 400), Image.LANCZOS), (70, 115))
+    og = Image.new("RGB", (1200, 630), (0xFF, 0xFF, 0xFF))
+    big = cut_out(Image.open(src).convert("RGB").resize((400, 400), Image.LANCZOS), INK)
+    og.paste(big, (70, 115), big)
     d = ImageDraw.Draw(og)
     d.text((520, 150), name, font=font(84), fill=INK)
     y = 270
     for line in wrap(d, desc, font(34), 610)[:5]:
         d.text((520, y), line, font=font(34), fill=SOFT)
         y += 46
-    d.rectangle((520, 540, 548, 568), fill=(0xFF, 0x5B, 0x14))
+    d.rectangle((520, 540, 548, 568), fill=(0x0B, 0x3D, 0x91))
     d.text((562, 538), f"dyokto.github.io/{name}", font=font(26), fill=INK)
     og.save(os.path.join(out, "public", "og.png"), optimize=True)
     print(f"make-brand: wrote marks and og.png for {name}")
