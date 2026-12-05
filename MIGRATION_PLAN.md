@@ -80,11 +80,11 @@ Dyokto は、認証・認可を「関所」として作る実装の置き場。�
 | --- | --- | --- |
 | 狙う | `mustbreak` | 有償の MCP 診断が売れている。公式の conformance と mcp-attest は AS 側の negative、CIMD の SSRF、ID-JAG、AuthZEN を持っていない |
 | 狙う | `saysno` | AssumeRoleWithWebIdentity の拒否は SO 上位 2 問で 10 万 / 8.4 万 views、GitHub issue 399 件。GitHub の immutable `sub` で破損が続いている。専用ツールがない |
-| 新しく作る | RFC 8693 の OSS STS | ory/hydra#1218 (+23、2018 年から open。token exchange は Ory の有償版だけ)、keycloak#12076 (+25)、zitadel#7900 (+27)。agentgateway の OSS は STS を外に求める。Go / Rust の汎用 OSS STS はない |
+| 新しく作った | [`trueque`](https://github.com/dyokto/trueque) (RFC 8693 の OSS STS、2026-12-05 作成) | ory/hydra#1218 (+23、2018 年から open。token exchange は Ory の有償版だけ)、keycloak#12076 (+25)、zitadel#7900 (+27)。agentgateway の OSS は STS を外に求める。Go / Rust の汎用 OSS STS はない |
 | 保守 | `opa-authzen-plugin`、`wimsey`、`y509`、`visado` | 穴は取れているが需要が小さいか、spec が RFC 前。運用の手間が小さい |
-| archive 予定 | `omega`、`portero`、`mcp-opa-authz`、`zopa`、`laissez`、`whosent`、`spiffe-compliance-checker`、`demo` | 需要が測れないか弱い、または競合が押さえている。omega の token exchange は新しい STS に移す |
+| archive 候補 (2027-03-05 に見直す) | `omega`、`portero`、`mcp-opa-authz`、`zopa`、`laissez`、`whosent`、`spiffe-compliance-checker`、`demo` | 需要が測れないか弱い、または競合が押さえている。omega の token exchange は新しい STS に移す |
 
-新しい repo は、競合と需要を数字で調べて通ったものだけ足す。
+archive 候補はすぐには archive しない。見直しまでは新機能も普及の手も入れてよく、2027-03-05 までに外部の利用者からの issue・PR (good first issue の fuzz テストは数えない) か外部の採用が 1 つも付かなかったものを archive する。新しい repo は、競合と需要を数字で調べて通ったものだけ足す。
 
 ### mustbreak の予定
 
