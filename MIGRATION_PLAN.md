@@ -66,23 +66,45 @@ org をブラウザで作った後は `scripts/bootstrap-org.sh` が 2・3・4 �
 
 ## ゴール
 
-Dyokto は、認証・認可を「関所」として作る会社とコミュニティの器。最初の到達点は次の 3 つ。
+Dyokto は、認証・認可を「関所」として作る実装の置き場。デファクトを狙うのは、需要が数字で取れて、その領域を押さえている競合がいないものだけ。それ以外は運用しない。2026-12-05 に全プロダクトの需要と競合を調べて決め直した。
 
-1. **一つの話として動く**: visado・omega・zopa が別々の repo ではなく、「omega が身元を出し、visado が関所で確かめ、zopa が proxy の中で判定する」一本の構成として `docker compose up` 一発で動き、拒否のケースまで見せられる。
+1. **狙うものに絞る**: `mustbreak` と `saysno` に時間を使う。保守に残すのは、運用の手間が小さく、穴を取れているものだけ。
 2. **外から見て一つの組織に見える**: どの repo も同じ規約 (DCO、SHA 固定、署名付き release、SECURITY、ブランド) で揃っていて、置き場所のルール (RFD 0002) どおりに repo が集まっている。
-3. **外の人が来る**: 立ち上げの発信をして、外部の star・issue・PR・採用が 1 つでも来る。
+3. **star ではなく採用で数える**: 外部のプロジェクトの CI・依存・本番構成に入った数、仕様の Implementation Status や interop への掲載、外部の利用者からの issue・PR。
 
-## 残っている道のり (2026-12-02 時点)
+統合デモ (visado・omega・zopa を一本で動かす) は到達点から外した。
+
+### repo ごとの扱い (2026-12-05)
+
+| 扱い | repo | 理由 |
+| --- | --- | --- |
+| 狙う | `mustbreak` | 有償の MCP 診断が売れている。公式の conformance と mcp-attest は AS 側の negative、CIMD の SSRF、ID-JAG、AuthZEN を持っていない |
+| 狙う | `saysno` | AssumeRoleWithWebIdentity の拒否は SO 上位 2 問で 10 万 / 8.4 万 views、GitHub issue 399 件。GitHub の immutable `sub` で破損が続いている。専用ツールがない |
+| 新しく作った | [`trueque`](https://github.com/dyokto/trueque) (RFC 8693 の OSS STS、2026-12-05 作成) | ory/hydra#1218 (+23、2018 年から open。token exchange は Ory の有償版だけ)、keycloak#12076 (+25)、zitadel#7900 (+27)。agentgateway の OSS は STS を外に求める。Go / Rust の汎用 OSS STS はない |
+| 保守 | `opa-authzen-plugin`、`wimsey`、`y509`、`visado` | 穴は取れているが需要が小さいか、spec が RFC 前。運用の手間が小さい |
+| archive 候補 (2027-03-05 に見直す) | `omega`、`portero`、`mcp-opa-authz`、`zopa`、`laissez`、`whosent`、`spiffe-compliance-checker`、`demo` | 需要が測れないか弱い、または競合が押さえている。omega の token exchange は新しい STS に移す |
+
+archive 候補はすぐには archive しない。見直しまでは新機能も普及の手も入れてよく、2027-03-05 までに外部の利用者からの issue・PR (good first issue の fuzz テストは数えない) か外部の採用が 1 つも付かなかったものを archive する。新しい repo は、競合と需要を数字で調べて通ったものだけ足す。
+
+### mustbreak の予定
+
+| 時期 | やること |
+| --- | --- |
+| 2026-12 | zitadel を e2e に入れる (dex、Keycloak に続く 3 実装目) |
+| 2027-01 | MCP の TypeScript SDK と Python SDK、cloudflare/workers-oauth-provider に流す。落ちたものは private report |
+| 2027-02 | dex か MCP Go SDK に、CI で mustbreak を回す PR を出す |
+
+## 残っている道のり (2026-12-05 時点)
 
 | # | やること | 状態 |
 | --- | --- | --- |
-| 1 | 統合デモ (`dyokto/demo` か visado の `deploy/`)。omega の SVID → Envoy → visado → omega の AuthZEN PDP → zopa の順で通し、401 / 403 / 200 を出す | 未着手 |
-| 2 | RFD 0002 で移すと決めた repo の移管: opa-authzen-plugin、wimsey、whosent、spiffe-compliance-checker、y509 | kt の go 待ち (外向き) |
-| 3 | mcp-opa-authz の扱い (MIT → Apache-2.0 に変えて移すか、個人に残すか) | kt の判断待ち |
+| 1 | 統合デモ (`dyokto/demo` か visado の `deploy/`)。omega の SVID → Envoy → visado → omega の AuthZEN PDP → zopa の順で通し、401 / 403 / 200 を出す | `dyokto/demo` を作った (2026-12-05)。最初の到達点から外したので、これ以上は足さない |
+| 2 | RFD 0002 で移すと決めた repo の移管: opa-authzen-plugin、wimsey、whosent、spiffe-compliance-checker、y509 | 済 (2026-12-02/03) |
+| 3 | mcp-opa-authz の扱い (MIT → Apache-2.0 に変えて移すか、個人に残すか) | 済。Apache-2.0 に変えて移した (2026-12-02/03) |
 | 4 | 規約の適用: omega の DCO (CONTRIBUTING と CI)、全 repo に actions-audit (zizmor + actionlint)、visado の release を draft 先行にして immutable releases を有効化 | 未着手 |
 | 5 | 各 repo の README 冒頭をブランドに揃える (lockup、1 行、状態) | 未着手 |
 | 6 | 立ち上げの発信: dev.to の記事 1 本と、kanywst のプロフィール README からの導線 | 済 (2026-12-03)。記事 <https://dev.to/kanywst/introducing-dyokto-nine-authorization-projects-in-one-org-and-what-the-move-broke-5713> (0-draft/dev.to#35)、プロフィール README から dyokto へのリンク。入口として good first issue を 9 repo に 13 本、Discussions を dyokto/.github で有効化、CONTRIBUTING / SUPPORT / ホームページ / org profile から導線 |
-| 7 | 商標の事前調査 (J-PlatPat と USPTO で「dyokto」、区分 9 / 42) | 未着手 |
+| 7 | 商標の事前調査 (J-PlatPat と USPTO で「dyokto」、区分 9 / 42) | 当面やらない |
 
 ## 進捗 (2026-12-02)
 
