@@ -1,0 +1,6 @@
+{
+  "name": "README demo",
+  "description": "Renders demo/demo.tape with vhs on pull requests and uploads the GIFs for review.",
+  "categories": ["Automation"],
+  "filePatterns": ["demo/demo\\.tape$"]
+}
