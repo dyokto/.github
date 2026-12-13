@@ -91,6 +91,8 @@ archive 候補はすぐには archive しない。見直しまでは新機能も
 - good first issue から来た PR は、fuzz テストに限らず fix も数えない。数えると good first issue の PR だけで残ってしまう
 - 2026-12-05 より前に外部の人が自分から立てた issue (zopa#83 など) は数える
 
+archive する repo は、archive の前に README の冒頭へ「archived。設計の記録として残す」と理由を書く。消さずに凍結する。
+
 ### mustbreak の予定
 
 | 時期 | やること |
