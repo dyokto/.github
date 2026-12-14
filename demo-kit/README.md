@@ -48,19 +48,19 @@ demo/render.sh          # the same
 demo/render.sh dark     # one theme, while writing the tape
 ```
 
-It needs vhs v0.12.1 with ttyd, ffmpeg, a Chrome, [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (the font vhs-action installs) and, optionally, gifsicle. On macOS: `brew install vhs gifsicle && brew install --cask font-jetbrains-mono`.
+It needs vhs v2.0.0 with ffmpeg, [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (the font vhs-action installs) and, optionally, gifsicle. On macOS: `brew install vhs gifsicle && brew install --cask font-jetbrains-mono`.
 
 ## CI
 
 `.github/workflows/demo.yml` renders the demo on pull requests that touch `demo/` or the code it runs and uploads the GIFs as an artifact. The job fails when the setup or a command breaks, so a demo cannot silently drift from the code. CI does not commit the GIFs: dyokto does not push to `main` from workflows, and every commit needs a sign-off. Re-render and commit them in the pull request that changes the output.
 
-## Known vhs v0.12.1 issues
+## Known vhs issues
 
 - vhs v0.12.0 plays the whole tape, prints "Creating ..." and exits 0 without writing the GIF. `render.sh` deletes each GIF before rendering, checks that the new one starts with `GIF8` and ends with `;`, and refuses another vhs version in CI.
 - At the default 50 fps, frames are dropped and the GIF plays up to three times too fast ([vhs#88](https://github.com/charmbracelet/vhs/issues/88)). `common.tape` sets 25 fps, measured at 99% of real time.
 - `Wait+Screen` reads the top of the buffer, not the visible screen, once output has scrolled.
 - vhs trims the trailing space of the line `Wait` checks, so the prompt pattern is `/^\$\s*$/`, not `/\$ $/`.
-- vhs v2 (unreleased as of 2026-12) replaces ttyd and Chrome with a built-in terminal and needs vhs-action v3. When it ships, update `render.sh`, the workflow and every repository in one pass, and look at each TUI demo again: box drawing is rendered differently.
+- vhs v2 draws the terminal itself instead of running ttyd and Chrome, and vhs-action v3 refuses any older vhs. A repository still on vhs v0.12.1 has to move `render.sh` and the workflow together, and look at each TUI demo again: box drawing is rendered differently.
 
 ## Prior art
 
