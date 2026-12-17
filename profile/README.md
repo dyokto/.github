@@ -7,6 +7,7 @@ Software that decides what crosses a boundary in your system: workload identity,
 
 Where to start:
 
+- [demo](https://github.com/dyokto/demo): see what an AI agent's request goes through before it reaches a tool, from identity to the AuthZEN decision, with one `make agent`.
 - [y509](https://github.com/dyokto/y509): your certificate chain works in the browser and breaks in `curl`.
 - [saysno](https://github.com/dyokto/saysno): AWS or Entra refused your federated OIDC token and will not say why.
 - [mustbreak](https://github.com/dyokto/mustbreak): send what the OAuth, MCP and AuthZEN specs forbid, and check that your server refuses it.
