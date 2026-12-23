@@ -23,6 +23,11 @@ export default {
   status: { label: 'Pre-alpha (v0.1.0).', text: 'Flags and output may change.' },
   // The second hero button.
   primaryDoc: { slug: 'usage', label: 'Usage' },
+  // false leaves the quick start off the homepage, for a project with a landing
+  // page elsewhere. The first hero button then opens the quick start page.
+  homeQuickstart: undefined,
+  // A line shown with the hero image, such as 'Says who?'. Style .art .says in `css`.
+  says: undefined,
   // One sentence for the "Signed releases" block on the homepage.
   verify: undefined,
   // The "Fails closed" block on the homepage: a sentence that replaces the
