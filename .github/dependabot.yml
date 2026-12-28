@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # The docs site template that every project copies.
+  - package-ecosystem: npm
+    directory: /docs-site/template/website
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
