@@ -3,11 +3,11 @@
   <img alt="Says who? The dyokto officer in a police lineup with five faces labelled 401, 403, expired, forged, and fine." src="https://raw.githubusercontent.com/dyokto/.github/main/assets/banner-light.png">
 </picture>
 
-Identity and authorization failure diagnosis: why it was denied, why it is unsafe, and what to fix.
+Small tools for identity and authorization.
 
-- **[y509](https://github.com/dyokto/y509)** — If your browser connects but `curl` fails, check for missing or misordered intermediate certificates.
-- **[mustbreak](https://github.com/dyokto/mustbreak)** — Check whether your OAuth, MCP authorization, ID-JAG or AuthZEN implementation rejects requests it should refuse.
-- **[saysno](https://github.com/dyokto/saysno)** — When AWS or Entra rejects an OIDC token, compare its claims with the trust policy offline.
+- **[y509](https://github.com/dyokto/y509)** — why a certificate chain does not verify
+- **[mustbreak](https://github.com/dyokto/mustbreak)** — whether an MCP server rejects what it must reject
+- **[saysno](https://github.com/dyokto/saysno)** — why AssumeRoleWithWebIdentity was refused
 
 For a multi-service example with Docker Compose, try the [demo](https://github.com/dyokto/demo) with `make agent`.
 
