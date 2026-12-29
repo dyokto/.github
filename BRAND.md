@@ -37,6 +37,12 @@ The canonical face is the logo. The other expressions are the mascot and never s
 | `assets/mascot/expired.png` | expired | expired token or session |
 | `assets/mascot/forged.png` | forged | bad signature, tampered input |
 
+## Project marks
+
+Each project has its own mark in `assets/projects/`: one object in ink line on paper, no fills, with one small orange square.
+
+mustbreak is the exception. Its mark is a character, a horned god of destruction biting a stone tablet in two, drawn in solid ink with a paper outline on a transparent background. The orange square is on his forehead. Use the same file on light and dark backgrounds, and don't invert it. At favicon size, use `website/public/favicon.svg` in the mustbreak repository.
+
 ## Files
 
 | File | Use |
