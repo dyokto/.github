@@ -50,6 +50,7 @@ There are two kinds:
 | --- | --- | --- |
 | mustbreak | a horned god of destruction biting a stone tablet in two, with the orange square on his forehead | ink, paper, stamp orange |
 | opa-authzen-plugin | a Viking (OPA) meditating (Auth*ZEN*) in front of his round shield | navy `#0D152B`, copper `#D35A04`, cream `#F6F0E0`, teal `#00A692` |
+| portero | a polar bear who is both a doorman and a goalkeeper (Spanish *portero* means both), filling his goal | dark green `#0F2A1D`, green `#1F7A4D`, yellow `#F2B705`, cream `#F6F0E0` |
 
 For every project mark:
 
