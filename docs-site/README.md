@@ -19,7 +19,7 @@ docs-site/init.sh ../saysno "One-line description for the Open Graph image"
 cd ../saysno/website && npm install && npm run build
 ```
 
-`init.sh` copies `template/` into the repository and makes the marks and `og.png` from `assets/projects/<name>.png` (the dyokto mark when the project has none). It never overwrites `website/site.config.mjs`, `docs/quickstart.md` or an existing `.github/workflows/pages.yml`, so re-running it updates the shared files only.
+`init.sh` copies `template/` into the repository and makes the marks and `og.png` from `assets/projects/<name>.png` (the dyokto mark when the project has none). It never overwrites `website/site.config.mjs`, `website/public/favicon.svg`, `docs/quickstart.md` or an existing `.github/workflows/pages.yml`, so re-running it updates the shared files only.
 
 Then:
 

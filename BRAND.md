@@ -39,9 +39,24 @@ The canonical face is the logo. The other expressions are the mascot and never s
 
 ## Project marks
 
-Each project has its own mark in `assets/projects/`: one object in ink line on paper, no fills, with one small orange square.
+Each project has its own mark in `assets/projects/`, and it does not have to look like the officer. A mark should fit its project. The rules above cover the dyokto mark only.
 
-mustbreak is the exception. Its mark is a character, a horned god of destruction biting a stone tablet in two, drawn in solid ink with a paper outline on a transparent background. The orange square is on his forehead. Use the same file on light and dark backgrounds, and don't invert it. At favicon size, use `website/public/favicon.svg` in the mustbreak repository.
+There are two kinds:
+
+- **Emblem**: a character that carries the project's idea. It has a light outline on a transparent background, so one file works on light and dark pages. Don't recolor or invert it. Ink, paper and stamp orange are the default palette; a project can have its own, listed below. New marks are of this kind.
+- **Line mark**: one object in ink line on paper, no fills, with one small orange square. The other projects use this kind until they are redrawn.
+
+| Emblem | Character | Palette |
+| --- | --- | --- |
+| mustbreak | a horned god of destruction biting a stone tablet in two, with the orange square on his forehead | ink, paper, stamp orange |
+| opa-authzen-plugin | a Viking (OPA) meditating (Auth*ZEN*) in front of his round shield | navy `#0D152B`, copper `#D35A04`, cream `#F6F0E0`, teal `#00A692` |
+
+For every project mark:
+
+1. It must be recognizable at 40 px. An emblem also needs a simplified redraw for 16 and 32 px, kept as `website/public/favicon.svg` in the project's repository.
+2. No text in the mark.
+3. It must not copy or resemble the logo of a project it works with. The OPA logo is a horned helmet, so the opa-authzen-plugin Viking never gets horns.
+4. The docs site takes its accent color from the emblem.
 
 ## Files
 
@@ -54,6 +69,8 @@ mustbreak is the exception. Its mark is a character, a horned god of destruction
 | `assets/src/v1-sheet.jpeg` | the generated sheet everything above was cut from |
 
 ## Don't
+
+For the dyokto mark:
 
 - Use a mascot expression as the logo.
 - Move the stamp, round its corners, or change its color.
