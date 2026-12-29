@@ -51,6 +51,9 @@ There are two kinds:
 | mustbreak | a horned god of destruction biting a stone tablet in two, with the orange square on his forehead | ink, paper, stamp orange |
 | opa-authzen-plugin | a Viking (OPA) meditating (Auth*ZEN*) in front of his round shield | navy `#0D152B`, copper `#D35A04`, cream `#F6F0E0`, teal `#00A692` |
 | portero | a polar bear who is both a doorman and a goalkeeper (Spanish *portero* means both), filling his goal | dark green `#0F2A1D`, green `#1F7A4D`, yellow `#F2B705`, cream `#F6F0E0` |
+| omega | a ram judge whose horns form an Ω | dark wine `#2B0A14`, wine `#8C1C36`, gold `#D9A02B`, cream `#F6F0E0` |
+| y509 | the missing link, an ape-man, looking at the broken link in his chain | dark brown `#24140C`, brown `#8A5230`, sky blue `#4DB6E2`, cream `#F6F0E0` |
+| wimsey | a gentleman detective cat (Lord Peter Wimsey) inspecting a luggage tag | dark plum `#24102B`, plum `#6B3A7A`, mustard `#DDA62B`, cream `#F6F0E0` |
 
 For every project mark:
 
