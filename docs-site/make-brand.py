@@ -105,7 +105,10 @@ def main():
     big = load(src, 400, INK)
     og.paste(big, (70, 115), big)
     d = ImageDraw.Draw(og)
-    d.text((520, 150), name, font=font(84), fill=INK)
+    size = 84
+    while d.textlength(name, font=font(size)) > 640:  # long names must not run off the card
+        size -= 2
+    d.text((520, 234), name, font=font(size), fill=INK, anchor="ls")
     y = 270
     for line in wrap(d, desc, font(34), 610)[:5]:
         d.text((520, y), line, font=font(34), fill=SOFT)
