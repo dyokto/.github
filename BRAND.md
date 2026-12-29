@@ -43,8 +43,8 @@ Each project has its own mark in `assets/projects/`, and it does not have to loo
 
 There are two kinds:
 
-- **Emblem**: a full-color character that carries the project's idea. It has its own palette and a light outline on a transparent background, so one file works on light and dark pages. Don't recolor or invert it. Use this kind for a project with its own docs site.
-- **Line mark**: one object in ink line on paper, no fills, with one small orange square. The other projects use this kind until they get an emblem.
+- **Emblem**: a character that carries the project's idea. It has a light outline on a transparent background, so one file works on light and dark pages. Don't recolor or invert it. Ink, paper and stamp orange are the default palette; a project can have its own, listed below. New marks are of this kind.
+- **Line mark**: one object in ink line on paper, no fills, with one small orange square. The other projects use this kind until they are redrawn.
 
 | Emblem | Character | Palette |
 | --- | --- | --- |
