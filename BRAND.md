@@ -44,7 +44,7 @@ Each project has its own mark in `assets/projects/`, and it does not have to loo
 There are two kinds:
 
 - **Emblem**: a character that carries the project's idea. It has a light outline on a transparent background, so one file works on light and dark pages. Don't recolor or invert it. Ink, paper and stamp orange are the default palette; a project can have its own, listed below. New marks are of this kind.
-- **Line mark**: one object in ink line on paper, no fills, with one small orange square. The other projects use this kind until they are redrawn.
+- **Line mark**: one object in ink line on paper, no fills, with one small orange square. Only archived projects still have one.
 
 | Emblem | Character | Palette |
 | --- | --- | --- |
@@ -61,6 +61,7 @@ There are two kinds:
 | respell | a fox wizard behind a human mask: a new spelling, or a new spell | dark violet `#1E1238`, violet `#6A4BC4`, orange `#F0802B`, cream `#F6F0E0` |
 | spiffe-compliance-checker | a heron tailor holding up a tape measure: it measures you against the spec | charcoal `#23242B`, grey `#6F7685`, rose `#D9577A`, cream `#F6F0E0` |
 | mcp-opa-authz | a small robot in the opa-authzen-plugin Viking's helmet and pose, with one eye open to ask | the Viking's |
+| demo | a penguin demonstrating: his placard has five stamps, one for each project in the demo | dark navy `#171C2C`, yellow `#F6C21C`, orange `#F07F2E`, cream `#F6F0E0` |
 
 For every project mark:
 
