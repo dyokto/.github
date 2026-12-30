@@ -5,9 +5,9 @@
 
 Small tools for identity and authorization.
 
-- **[y509](https://github.com/dyokto/y509)** — why a certificate chain does not verify
-- **[mustbreak](https://github.com/dyokto/mustbreak)** — whether an MCP server rejects what it must reject
-- **[saysno](https://github.com/dyokto/saysno)** — why AssumeRoleWithWebIdentity was refused
+- [y509](https://github.com/dyokto/y509): why a certificate chain does not verify
+- [mustbreak](https://github.com/dyokto/mustbreak): whether an MCP server rejects what it must reject
+- [saysno](https://github.com/dyokto/saysno): why AssumeRoleWithWebIdentity was refused
 
 For a multi-service example with Docker Compose, try the [demo](https://github.com/dyokto/demo) with `make agent`.
 
