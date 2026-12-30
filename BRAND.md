@@ -50,13 +50,24 @@ There are two kinds:
 | --- | --- | --- |
 | mustbreak | a horned god of destruction biting a stone tablet in two, with the orange square on his forehead | ink, paper, stamp orange |
 | opa-authzen-plugin | a Viking (OPA) meditating (Auth*ZEN*) in front of his round shield | navy `#0D152B`, copper `#D35A04`, cream `#F6F0E0`, teal `#00A692` |
+| portero | a polar bear who is both a doorman and a goalkeeper (Spanish *portero* means both), filling his goal | dark green `#0F2A1D`, green `#1F7A4D`, yellow `#F2B705`, cream `#F6F0E0` |
+| omega | a ram judge whose horns form an Ω | dark wine `#2B0A14`, wine `#8C1C36`, gold `#D9A02B`, cream `#F6F0E0` |
+| y509 | the missing link, an ape-man, looking at the broken link in his chain | dark brown `#24140C`, brown `#8A5230`, sky blue `#4DB6E2`, cream `#F6F0E0` |
+| wimsey | a gentleman detective cat (Lord Peter Wimsey) inspecting a luggage tag | dark plum `#24102B`, plum `#6B3A7A`, mustard `#DDA62B`, cream `#F6F0E0` |
+| visado | a walrus border officer about to stamp a passport (Spanish *visado*, a visa) | dark burgundy `#2A0F14`, burgundy `#7A2433`, pale blue `#9CC9DC`, cream `#F6F0E0` |
+| laissez | a rooster train conductor punching a ticket (French *laissez-passer*, a travel pass) | navy `#101B3B`, royal blue `#2F5BC4`, red `#D8432F`, cream `#F6F0E0` |
+| trueque | a raccoon trader swapping a big key for a small one (Spanish *trueque*, barter) | dark teal `#0E2A2E`, turquoise `#2FA7A0`, terracotta `#CC6240`, cream `#F6F0E0` |
+| saysno | Enma, the judge of the underworld, crossing his arms in the Japanese sign for "no" | near-black `#1C1014`, crimson `#B3262E`, jade `#3E9C7C`, cream `#F6F0E0` |
+| respell | a fox wizard behind a human mask: a new spelling, or a new spell | dark violet `#1E1238`, violet `#6A4BC4`, orange `#F0802B`, cream `#F6F0E0` |
+| spiffe-compliance-checker | a heron tailor holding up a tape measure: it measures you against the spec | charcoal `#23242B`, grey `#6F7685`, rose `#D9577A`, cream `#F6F0E0` |
+| mcp-opa-authz | a small robot in the opa-authzen-plugin Viking's helmet and pose, with one eye open to ask | the Viking's |
 
 For every project mark:
 
 1. It must be recognizable at 40 px. An emblem also needs a simplified redraw for 16 and 32 px, kept as `website/public/favicon.svg` in the project's repository.
 2. No text in the mark.
 3. It must not copy or resemble the logo of a project it works with. The OPA logo is a horned helmet, so the opa-authzen-plugin Viking never gets horns.
-4. The docs site takes its accent color from the emblem.
+4. The docs site takes its accent color from the emblem, but not a red or a green: those mean deny and allow.
 
 ## Files
 
