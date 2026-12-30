@@ -18,8 +18,7 @@ Everything else is an issue or a pull request.
 
 1. Copy [0000-template.md](0000-template.md) to `NNNN-short-title.md` in the repository the decision belongs to (`docs/rfd/`), or here for decisions that span repositories. Take the next free number.
 2. Open a pull request with the state set to `discussion`. Discussion happens on the pull request.
-3. The pull request stays open for comment for at least 7 days.
-4. Merge it with the state set to `accepted`, or close it and record the RFD as `abandoned` with one line on why.
+3. Merge it with the state set to `accepted`, or close it and record the RFD as `abandoned` with one line on why.
 
 ## States
 
