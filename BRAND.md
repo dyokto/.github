@@ -59,6 +59,7 @@ There are two kinds:
 | trueque | a raccoon trader swapping a big key for a small one (Spanish *trueque*, barter) | dark teal `#0E2A2E`, turquoise `#2FA7A0`, terracotta `#CC6240`, cream `#F6F0E0` |
 | saysno | Enma, the judge of the underworld, crossing his arms in the Japanese sign for "no" | near-black `#1C1014`, crimson `#B3262E`, jade `#3E9C7C`, cream `#F6F0E0` |
 | respell | a fox wizard behind a human mask: a new spelling, or a new spell | dark violet `#1E1238`, violet `#6A4BC4`, orange `#F0802B`, cream `#F6F0E0` |
+| spiffe-compliance-checker | a heron tailor holding up a tape measure: it measures you against the spec | charcoal `#23242B`, grey `#6F7685`, rose `#D9577A`, cream `#F6F0E0` |
 | mcp-opa-authz | a small robot in the opa-authzen-plugin Viking's helmet and pose, with one eye open to ask | the Viking's |
 
 For every project mark:
