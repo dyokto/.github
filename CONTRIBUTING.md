@@ -8,9 +8,9 @@ Issues labelled [`good first issue`](https://github.com/search?q=org%3Adyokto+la
 
 ## Before you write code
 
-- **Bugs**: open an issue with a reproduction. If it is a security bug, follow [SECURITY.md](https://github.com/dyokto/.github/blob/main/SECURITY.md) instead.
-- **Small changes** (a fix, a test, a doc correction): open a pull request directly.
-- **Anything that changes a wire format, departs from a spec, adds a dependency, or picks a cryptographic primitive** needs an RFD first. See [rfd/README.md](https://github.com/dyokto/.github/blob/main/rfd/README.md).
+- Bugs: open an issue with a reproduction. If it is a security bug, follow [SECURITY.md](https://github.com/dyokto/.github/blob/main/SECURITY.md) instead.
+- Small changes (a fix, a test, a doc correction): open a pull request directly.
+- Anything that changes a wire format, departs from a spec, adds a dependency, or picks a cryptographic primitive needs an RFD first. See [rfd/README.md](https://github.com/dyokto/.github/blob/main/rfd/README.md).
 
 ## Pull requests
 
