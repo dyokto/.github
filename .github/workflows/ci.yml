@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # Lay the template out the way init.sh does, with the example config and stub pages.
+      - name: Build the docs site template
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/example"
+          mkdir -p "$site/docs"
+          cp -R docs-site/template/website "$site/website"
+          cp docs-site/site.config.example.mjs "$site/website/site.config.mjs"
+          # make-brand.py draws these for a real project.
+          for mark in mark-dark mark-light; do
+            cp "$site/website/src/assets/says-who.png" "$site/website/src/assets/$mark.png"
+          done
+          for page in README.md SECURITY.md CONTRIBUTING.md docs/quickstart.md docs/usage.md; do
+            printf '# Example\n\nText.\n' > "$site/$page"
+          done
+          cd "$site/website"
+          npm install --no-audit --no-fund
+          npm run build
