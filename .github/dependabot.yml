@@ -8,3 +8,5 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+        # A major gets its own PR, so it does not hold back the ones that merge themselves.
+        update-types: [minor, patch]
