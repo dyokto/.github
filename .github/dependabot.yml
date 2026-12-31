@@ -10,3 +10,11 @@ updates:
         patterns: ["*"]
         # A major gets its own PR, so it does not hold back the ones that merge themselves.
         update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
